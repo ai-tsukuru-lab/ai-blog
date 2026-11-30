@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】｜AIつくるラボ</title>
+<meta name="description" content="ChatGPT・Claude・Geminiに、そのまま公開できるWebサイトを作ってもらうための指示の出し方を解説。コピペで使えるテンプレートと、うまくいかないときの直し方も紹介します。">
+<link rel="canonical" href="https://example.github.io/ai-blog/ai-website-prompt-template/">
+<meta property="og:title" content="AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】｜AIつくるラボ"><meta property="og:description" content="ChatGPT・Claude・Geminiに、そのまま公開できるWebサイトを作ってもらうための指示の出し方を解説。コピペで使えるテンプレートと、うまくいかないときの直し方も紹介します。">
+<meta property="og:url" content="https://example.github.io/ai-blog/ai-website-prompt-template/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】","datePublished":"2026-11-29","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"ChatGPT・Claude・Geminiに、そのまま公開できるWebサイトを作ってもらうための指示の出し方を解説。コピペで使えるテンプレートと、うまくいかないときの直し方も紹介します。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-11-29</p>
+<h1>AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】</h1>
+<p>生成AIは、指示の出し方しだいで出てくるものの質が大きく変わります。「おしゃれなホームページを作って」だけでは、見た目がありきたりで、スマホ表示が崩れたページになりがちです。</p>
+<p>この記事では、<strong>非エンジニアでも、そのまま公開できるレベルのページを作ってもらうための指示テンプレート</strong>を紹介します。ChatGPT、Claude、Geminiのどれでも使えます。</p>
+<h2>良い指示に入れるべき5つの要素</h2>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>例</th>
+<th>なぜ必要か</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 目的と読者</td>
+<td>「近所の人向けの、パン屋の紹介ページ」</td>
+<td>文章のトーンや構成が決まる</td>
+</tr>
+<tr>
+<td>② ページの中身</td>
+<td>「営業時間、地図、人気メニュー3つ」</td>
+<td>抜け漏れを防げる</td>
+</tr>
+<tr>
+<td>③ 見た目の方向性</td>
+<td>「温かみのあるベージュ系、写真が大きめ」</td>
+<td>AIまかせの無難なデザインを避けられる</td>
+</tr>
+<tr>
+<td>④ 技術的な条件</td>
+<td>「index.html 1ファイルで、スマホ対応」</td>
+<td>そのまま公開できる形になる</td>
+</tr>
+<tr>
+<td>⑤ 出力のしかた</td>
+<td>「説明は最小限に、コードを省略せず全部」</td>
+<td>「…以下省略」を防げる</td>
+</tr>
+</tbody></table>
+<p>特に <strong>④ と ⑤ を入れるかどうかで、公開までの手間が大きく変わります</strong>。</p>
+<h2>コピペ用テンプレート</h2>
+<pre><code class="language-text">あなたはプロのWebデザイナー兼フロントエンドエンジニアです。
+以下の条件で、そのまま公開できるWebページを作ってください。
+
+【目的と読者】
+（例：地域の人に、自宅でひらく小さな料理教室を知ってもらう）
+
+【載せる内容】
+- （例：教室の紹介文）
+- （例：開催日と料金）
+- （例：申し込み方法：Googleフォームへのリンク）
+
+【見た目】
+- （例：やわらかい雰囲気。白とくすんだ緑。余白を広めに）
+- 日本語として読みやすいフォントサイズと行間
+
+【技術的な条件】
+- HTML・CSS・JavaScript を index.html 1ファイルにまとめる
+- スマホ（幅375px）とパソコンの両方で崩れない
+- 外部の画像は使わず、画像を入れる場所はグレーの枠にする
+- 文字化けしないよう &lt;meta charset=&quot;utf-8&quot;&gt; を入れる
+
+【出力】
+- コードは省略せずに全部出力する
+- 最後に、私が差し替えるべき箇所を箇条書きで教える
+</code></pre>
+<p>（　）の中を、自分の内容に書き換えて使ってください。</p>
+<h2>うまくいかないときの直し方</h2>
+<h3>デザインが思ったものと違う</h3>
+<p>「もっとおしゃれに」のようなあいまいな指示ではなく、<strong>具体的な変更点</strong>を伝えます。</p>
+<ul>
+<li>×「もう少しかっこよく」</li>
+<li>○「見出しの文字をもっと大きく太く、背景を濃い紺にして、ボタンを角丸にして」</li>
+</ul>
+<p>参考にしたいサイトがあれば、「◯◯のような、写真を大きく見せるレイアウト」と雰囲気を言葉で説明するのも効果的です（デザインをそのまま真似するのは避けましょう）。</p>
+<h3>コードが途中で切れる</h3>
+<p>「続きを出力して」と頼むと、つなぎ目でミスが起きやすくなります。次のどちらかがおすすめです。</p>
+<ul>
+<li>「さっきのコードを、セクションごとに分けて、1つずつ出力して」</li>
+<li>ページの内容を減らして、まず最小限の形で完成させる</li>
+</ul>
+<h3>スマホで表示が崩れる</h3>
+<p>崩れている部分を具体的に伝えます。スクリーンショットを貼れるAIなら、画像を見せるのがいちばん早いです。</p>
+<blockquote>
+<p>例：「スマホで見ると、料金表が画面の右にはみ出して横スクロールが出ます。スマホでは表を縦に並べてください」</p>
+</blockquote>
+<h2>できあがったら公開しよう</h2>
+<p>できあがった <code>index.html</code> は、無料で公開できます。手順は「<a href="../github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法</a>」で解説しています。</p>
+<h2>まとめ</h2>
+<ul>
+<li>指示には「目的・中身・見た目・技術的条件・出力のしかた」の5つを入れる</li>
+<li>「1ファイル」「スマホ対応」「省略しない」の3つが、公開までの近道</li>
+<li>直してほしいときは、あいまいな言葉ではなく具体的な変更点を伝える</li>
+</ul>
+
+<p class="share"><a href="https://x.com/intent/post?text=AI%E3%81%ABWeb%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E6%8C%87%E7%A4%BA%EF%BC%88%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%EF%BC%89%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9%E3%80%90%E3%82%B3%E3%83%94%E3%83%9A%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E4%BB%98%E3%81%8D%E3%80%91&url=https%3A%2F%2Fexample.github.io%2Fai-blog%2Fai-website-prompt-template%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】</a></li><li><a href="/ai-blog/free-hosting-vs-rental-server/">無料公開とレンタルサーバーはどっちがいい？AIで作ったサイトの置き場所の選び方</a></li><li><a href="/ai-blog/custom-domain-github-pages/">独自ドメインの取り方とGitHub Pagesへの設定方法【初心者向け・DNS設定の値つき】</a></li><li><a href="/ai-blog/learn-programming-in-ai-era/">AI時代でもプログラミングの勉強は必要？非エンジニアが最低限おさえたい3つのことと学び方</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>

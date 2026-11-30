@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独自ドメインの取り方とGitHub Pagesへの設定方法【初心者向け・DNS設定の値つき】｜AIつくるラボ</title>
+<meta name="description" content="独自ドメインを取得して、GitHub Pagesで公開したサイトに設定する手順を解説。DNSに入力する値、HTTPS化、反映されないときの確認ポイントまでまとめました。">
+<link rel="canonical" href="https://example.github.io/ai-blog/custom-domain-github-pages/">
+<meta property="og:title" content="独自ドメインの取り方とGitHub Pagesへの設定方法【初心者向け・DNS設定の値つき】｜AIつくるラボ"><meta property="og:description" content="独自ドメインを取得して、GitHub Pagesで公開したサイトに設定する手順を解説。DNSに入力する値、HTTPS化、反映されないときの確認ポイントまでまとめました。">
+<meta property="og:url" content="https://example.github.io/ai-blog/custom-domain-github-pages/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"独自ドメインの取り方とGitHub Pagesへの設定方法【初心者向け・DNS設定の値つき】","datePublished":"2026-11-27","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"独自ドメインを取得して、GitHub Pagesで公開したサイトに設定する手順を解説。DNSに入力する値、HTTPS化、反映されないときの確認ポイントまでまとめました。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-11-27</p>
+<h1>独自ドメインの取り方とGitHub Pagesへの設定方法【初心者向け・DNS設定の値つき】</h1>
+<p>GitHub Pagesで公開したサイトのURLは、最初は <code>ユーザー名.github.io/リポジトリ名</code> になります。これを <code>example.com</code> のような**自分だけのドメイン（独自ドメイン）**に変える手順を解説します。</p>
+<h2>独自ドメインにするメリット</h2>
+<ul>
+<li>URLが短く覚えやすくなり、名刺やSNSのプロフィールに載せやすい</li>
+<li>置き場所（GitHub Pages → レンタルサーバーなど）を変えても、同じURLを使い続けられる</li>
+<li>個人のサイトでも、信頼感のある見た目になる</li>
+</ul>
+<h2>手順1：ドメインを取得する</h2>
+<p>ドメインは「ドメイン登録サービス」で、年単位で契約します。料金は <code>.com</code>・<code>.jp</code> などの種類と、サービスによって変わります。<strong>1年目の料金が安くても、2年目以降（更新料）が高い場合がある</strong>ので、更新料も必ず確認しましょう。</p>
+<p>代表的な国内サービスは次の2つです。</p>
+<p class="cta"><a class="btn" href="https://www.xdomain.ne.jp/" rel="noopener" target="_blank">Xserverドメインで空きドメインを検索する →</a></p>
+
+<p class="cta"><a class="btn" href="https://www.onamae.com/" rel="noopener" target="_blank">お名前.comで空きドメインを検索する →</a></p>
+
+<blockquote>
+<p><strong>ドメイン名を選ぶコツ</strong>：短く、口頭で伝えやすい（スペルを説明しなくていい）ものを選びます。ハイフンや数字を多く使うと、聞き間違いや入力ミスが起きやすくなります。</p>
+</blockquote>
+<h2>手順2：GitHub側でドメインを登録する</h2>
+<ol>
+<li>公開しているリポジトリの <strong>Settings → Pages</strong> を開きます</li>
+<li><strong>Custom domain</strong> に取得したドメイン（例：<code>www.example.com</code>）を入力して <strong>Save</strong> を押します</li>
+<li>リポジトリに <code>CNAME</code> というファイルが自動で作られます（消さないようにしてください）</li>
+</ol>
+<h2>手順3：DNSを設定する</h2>
+<p>ドメインを取得したサービスの管理画面で「DNS設定」（「DNSレコード設定」など）を開き、次のように入力します。</p>
+<h3><code>www.example.com</code> で公開する場合（おすすめ）</h3>
+<table>
+<thead>
+<tr>
+<th>種別</th>
+<th>ホスト名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CNAME</td>
+<td>www</td>
+<td><code>ユーザー名.github.io</code></td>
+</tr>
+</tbody></table>
+<h3><code>example.com</code>（wwwなし）でも開けるようにする場合</h3>
+<table>
+<thead>
+<tr>
+<th>種別</th>
+<th>ホスト名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>（空欄 または @）</td>
+<td>185.199.108.153</td>
+</tr>
+<tr>
+<td>A</td>
+<td>（空欄 または @）</td>
+<td>185.199.109.153</td>
+</tr>
+<tr>
+<td>A</td>
+<td>（空欄 または @）</td>
+<td>185.199.110.153</td>
+</tr>
+<tr>
+<td>A</td>
+<td>（空欄 または @）</td>
+<td>185.199.111.153</td>
+</tr>
+</tbody></table>
+<p>この値はGitHub公式ドキュメントに掲載されているものです。将来変わる可能性もあるので、設定する前に公式ドキュメント（「Managing a custom domain for your GitHub Pages site」）で最新の値を確認してください。</p>
+<h2>手順4：HTTPSを有効にする</h2>
+<p>DNSが反映されると、Settings → Pages の <strong>Enforce HTTPS</strong> にチェックを入れられるようになります。必ずオンにしましょう。URLの頭が <code>https://</code> になり、ブラウザに「保護されていない通信」と表示されなくなります。</p>
+<h2>反映されないときの確認ポイント</h2>
+<ul>
+<li><strong>時間をおく</strong>：DNSの反映には数分〜最大で数十時間かかることがあります</li>
+<li><strong>入力ミスを確認する</strong>：CNAMEの値に <code>https://</code> や <code>/リポジトリ名</code> を入れていないか確認します（<code>ユーザー名.github.io</code> だけを入れます）</li>
+<li><strong>他のレコードとぶつかっていないか</strong>：ドメイン取得サービスの初期設定で、同じホスト名に別のレコードが入っていることがあります。不要なものは削除します</li>
+<li><strong>Enforce HTTPSが押せない</strong>：証明書の発行を待っている状態です。DNSの反映後、しばらく待つと押せるようになります</li>
+</ul>
+<h2>安全のための注意</h2>
+<p>GitHubの公式ドキュメントでは、ドメインの乗っ取りを防ぐために「<strong>GitHubのアカウント設定でドメインを確認（verify）しておくこと</strong>」が推奨されています。アカウントの Settings → Pages から設定できます。また、ワイルドカードのDNSレコード（<code>*.example.com</code>）は使わないようにしましょう。</p>
+<h2>まとめ</h2>
+<ul>
+<li>ドメインは更新料まで確認して選ぶ</li>
+<li>GitHubの Custom domain に入力 → DNSでCNAME（とAレコード）を設定 → HTTPSをオン</li>
+<li>反映には時間がかかることがあるので、焦らず待つ</li>
+</ul>
+<p>まだサイトを公開していない場合は、「<a href="../github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法</a>」から始めてください。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=%E7%8B%AC%E8%87%AA%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E5%8F%96%E3%82%8A%E6%96%B9%E3%81%A8GitHub%20Pages%E3%81%B8%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%E3%80%90%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E3%83%BBDNS%E8%A8%AD%E5%AE%9A%E3%81%AE%E5%80%A4%E3%81%A4%E3%81%8D%E3%80%91&url=https%3A%2F%2Fexample.github.io%2Fai-blog%2Fcustom-domain-github-pages%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】</a></li><li><a href="/ai-blog/ai-website-prompt-template/">AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】</a></li><li><a href="/ai-blog/free-hosting-vs-rental-server/">無料公開とレンタルサーバーはどっちがいい？AIで作ったサイトの置き場所の選び方</a></li><li><a href="/ai-blog/learn-programming-in-ai-era/">AI時代でもプログラミングの勉強は必要？非エンジニアが最低限おさえたい3つのことと学び方</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>

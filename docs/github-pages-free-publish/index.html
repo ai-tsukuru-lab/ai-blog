@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】｜AIつくるラボ</title>
+<meta name="description" content="ChatGPTやClaudeが書いてくれたHTMLを、GitHub Pagesで無料公開する手順を非エンジニア向けに解説。ファイルの置き方、URLの確認、よくあるエラーまでまとめました。">
+<link rel="canonical" href="https://example.github.io/ai-blog/github-pages-free-publish/">
+<meta property="og:title" content="AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】｜AIつくるラボ"><meta property="og:description" content="ChatGPTやClaudeが書いてくれたHTMLを、GitHub Pagesで無料公開する手順を非エンジニア向けに解説。ファイルの置き方、URLの確認、よくあるエラーまでまとめました。">
+<meta property="og:url" content="https://example.github.io/ai-blog/github-pages-free-publish/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】","datePublished":"2026-11-30","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"ChatGPTやClaudeが書いてくれたHTMLを、GitHub Pagesで無料公開する手順を非エンジニア向けに解説。ファイルの置き方、URLの確認、よくあるエラーまでまとめました。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-11-30</p>
+<h1>AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】</h1>
+<p>「AIにWebページのコードを書いてもらったけれど、どうやってネットに公開すればいいのか分からない」という人は多いです。</p>
+<p>この記事では、<strong>無料で使えて、サーバーの知識もいらない GitHub Pages</strong> を使った公開方法を、最初から順番に解説します。所要時間は15分ほどです。</p>
+<h2>この記事でできるようになること</h2>
+<ul>
+<li>AIが書いた <code>index.html</code> を、<code>https://ユーザー名.github.io/リポジトリ名/</code> のURLで公開できる</li>
+<li>修正したいときに、ファイルを上書きするだけで更新できる</li>
+<li>公開できないときに、原因を自分で切り分けられる</li>
+</ul>
+<h2>準備するもの</h2>
+<table>
+<thead>
+<tr>
+<th>もの</th>
+<th>補足</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GitHubアカウント</td>
+<td>無料。メールアドレスがあれば作れます</td>
+</tr>
+<tr>
+<td>公開したいHTMLファイル</td>
+<td>AIに書いてもらったもの。トップページのファイル名は必ず <code>index.html</code> にします</td>
+</tr>
+<tr>
+<td>ブラウザ</td>
+<td>パソコンがあると作業しやすいです</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>ポイント</strong>：AIに頼むときは「1つのindex.htmlにCSSとJavaScriptをすべて含めて書いて」と伝えると、ファイルが1つにまとまり、公開がかんたんになります。指示の書き方は「<a href="../ai-website-prompt-template/">AIにWebサイトを作ってもらう指示の書き方</a>」で詳しく紹介しています。</p>
+</blockquote>
+<h2>手順1：リポジトリ（ファイルの置き場所）を作る</h2>
+<ol>
+<li>GitHubにログインし、右上の「+」から <strong>New repository</strong> を選びます</li>
+<li><strong>Repository name</strong> に英数字で名前を入れます（例：<code>my-site</code>）。この名前がURLの一部になります</li>
+<li>公開範囲は <strong>Public</strong> を選びます（無料プランでは、GitHub Pagesに使えるのは基本的にPublicのリポジトリです）</li>
+<li><strong>Create repository</strong> を押します</li>
+</ol>
+<h2>手順2：HTMLファイルをアップロードする</h2>
+<ol>
+<li>作成したリポジトリの画面で <strong>uploading an existing file</strong> のリンク（または「Add file」→「Upload files」）を押します</li>
+<li><code>index.html</code> をドラッグ＆ドロップします。画像を使っている場合は、画像ファイルも一緒にアップロードします</li>
+<li>下の <strong>Commit changes</strong> を押します</li>
+</ol>
+<h2>手順3：GitHub Pagesをオンにする</h2>
+<ol>
+<li>リポジトリの上部メニューから <strong>Settings</strong> を開きます</li>
+<li>左のメニューから <strong>Pages</strong> を選びます</li>
+<li><strong>Build and deployment</strong> の <strong>Source</strong> を「Deploy from a branch」にします</li>
+<li><strong>Branch</strong> で <code>main</code> と <code>/ (root)</code> を選び、<strong>Save</strong> を押します</li>
+</ol>
+<p>1〜数分待つとページ上部に公開URLが表示されます。表示されないときは、ページを再読み込みしてください。</p>
+<h2>よくあるトラブルと対処法</h2>
+<h3>404 が表示される</h3>
+<ul>
+<li>ファイル名が <code>index.html</code> になっているか確認します（<code>Index.html</code> や <code>index.htm</code> は不可）</li>
+<li>保存してから反映されるまで数分かかることがあります。リポジトリの <strong>Actions</strong> タブで処理が終わっているか確認できます</li>
+</ul>
+<h3>画像やCSSが読み込まれない</h3>
+<ul>
+<li>HTMLの中で <code>/images/a.png</code> のように <strong>先頭がスラッシュ</strong> のパスを使うと、<code>ユーザー名.github.io/images/a.png</code> を探しに行ってしまいます。<code>images/a.png</code> のような <strong>相対パス</strong> に直してください</li>
+<li>ファイル名の大文字・小文字は区別されます（<code>Photo.PNG</code> と <code>photo.png</code> は別のファイルです）</li>
+</ul>
+<h3>更新したのに古いままに見える</h3>
+<ul>
+<li>ブラウザのキャッシュが原因のことがあります。シークレットウィンドウで開いて確認してみてください</li>
+</ul>
+<h2>無料公開で足りないと感じたら</h2>
+<p>GitHub Pagesは、HTML・CSS・JavaScriptだけで動くサイトなら十分に使えます。一方で、次のことがしたくなったら、レンタルサーバーやほかのサービスを検討するタイミングです。</p>
+<ul>
+<li>WordPressでブログを書きたい</li>
+<li>お問い合わせフォームなど、サーバー側で動く処理（PHPなど）を使いたい</li>
+<li>独自ドメインのメールアドレス（<code>info@自分のドメイン</code>）を使いたい</li>
+</ul>
+<p>違いは「<a href="../free-hosting-vs-rental-server/">無料公開とレンタルサーバーはどっちがいい？</a>」で比較しています。また、<code>github.io</code> ではなく自分のドメインで公開したい場合は「<a href="../custom-domain-github-pages/">独自ドメインの取り方とGitHub Pagesへの設定方法</a>」をご覧ください。</p>
+<h2>まとめ</h2>
+<ul>
+<li>AIが書いたHTMLは、GitHub Pagesを使えば無料ですぐに公開できる</li>
+<li>トップページのファイル名は <code>index.html</code>、画像は相対パスで指定する</li>
+<li>動きがおかしいときは、ファイル名・パス・反映待ちの3点を確認する</li>
+</ul>
+<p>まずは1ページ公開してみましょう。自分のURLで表示されると、AIを使ったものづくりがぐっと楽しくなります。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=AI%E3%81%AB%E4%BD%9C%E3%81%A3%E3%81%A6%E3%82%82%E3%82%89%E3%81%A3%E3%81%9FWeb%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E7%84%A1%E6%96%99%E3%81%A7%E5%85%AC%E9%96%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%80%90GitHub%20Pages%E3%83%BB%E7%94%BB%E9%9D%A2%E3%81%A9%E3%81%8A%E3%82%8A%E3%81%AE%E6%89%8B%E9%A0%86%E3%80%91&url=https%3A%2F%2Fexample.github.io%2Fai-blog%2Fgithub-pages-free-publish%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/ai-website-prompt-template/">AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】</a></li><li><a href="/ai-blog/free-hosting-vs-rental-server/">無料公開とレンタルサーバーはどっちがいい？AIで作ったサイトの置き場所の選び方</a></li><li><a href="/ai-blog/custom-domain-github-pages/">独自ドメインの取り方とGitHub Pagesへの設定方法【初心者向け・DNS設定の値つき】</a></li><li><a href="/ai-blog/learn-programming-in-ai-era/">AI時代でもプログラミングの勉強は必要？非エンジニアが最低限おさえたい3つのことと学び方</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>
