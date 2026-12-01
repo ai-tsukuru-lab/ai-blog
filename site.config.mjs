@@ -3,7 +3,7 @@ export default {
   title: "AIつくるラボ",
   tagline: "非エンジニアがAIで「作って公開する」ための実践ガイド",
   // ★ GitHub Pages の URL（例: https://<ユーザー名>.github.io/ai-blog）。独自ドメインならそのURL
-  baseUrl: "https://example.github.io/ai-blog",
+  baseUrl: "https://azumashunsuke0803-lang.github.io/ai-blog",
   author: "AIつくるラボ編集部",
   lang: "ja",
   // ★ アフィリエイトリンク。ASPで提携したら発行されたURLを貼るだけで全記事に反映されます。
