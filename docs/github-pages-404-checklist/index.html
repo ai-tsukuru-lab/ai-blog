@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Pagesで404エラーが出るときのチェックリスト【原因別の直し方】｜AIつくるラボ</title>
+<meta name="description" content="GitHub Pagesで公開したのに「404 There isn't a GitHub Pages site here.」と表示されるときの原因と対処法を、確認する順番どおりにまとめました。">
+<link rel="canonical" href="https://azumashunsuke0803-lang.github.io/ai-blog/github-pages-404-checklist/">
+<meta property="og:title" content="GitHub Pagesで404エラーが出るときのチェックリスト【原因別の直し方】｜AIつくるラボ"><meta property="og:description" content="GitHub Pagesで公開したのに「404 There isn't a GitHub Pages site here.」と表示されるときの原因と対処法を、確認する順番どおりにまとめました。">
+<meta property="og:url" content="https://azumashunsuke0803-lang.github.io/ai-blog/github-pages-404-checklist/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub Pagesで404エラーが出るときのチェックリスト【原因別の直し方】","datePublished":"2026-12-01","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"GitHub Pagesで公開したのに「404 There isn't a GitHub Pages site here.」と表示されるときの原因と対処法を、確認する順番どおりにまとめました。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-12-01</p>
+<h1>GitHub Pagesで404エラーが出るときのチェックリスト【原因別の直し方】</h1>
+<p>GitHub Pagesでサイトを公開したはずなのに、開くと <strong>「404 There isn&#39;t a GitHub Pages site here.」</strong> や <strong>「404 File not found」</strong> と表示される。はじめて公開するときに、とてもよくつまずくポイントです。</p>
+<p>この記事では、<strong>原因になりやすい順に</strong>チェックする項目を並べました。上から順番に確認していけば、ほとんどの場合は解決します。</p>
+<h2>まず見分ける：2種類の404</h2>
+<table>
+<thead>
+<tr>
+<th>表示される文言</th>
+<th>意味</th>
+<th>主な原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>There isn&#39;t a GitHub Pages site here.</td>
+<td>サイトそのものが見つからない</td>
+<td>Pagesの設定、URLの間違い、反映待ち</td>
+</tr>
+<tr>
+<td>File not found</td>
+<td>サイトはあるが、そのページがない</td>
+<td>ファイル名、フォルダの場所、リンクの書き方</td>
+</tr>
+</tbody></table>
+<p>どちらの文言かによって、確認する場所が変わります。</p>
+<h2>チェック1：公開設定はオンになっているか</h2>
+<p>リポジトリの <strong>Settings → Pages</strong> を開き、次の点を確認します。</p>
+<ul>
+<li><strong>Source</strong> が「Deploy from a branch」になっている</li>
+<li><strong>Branch</strong> で正しいブランチ（多くの場合 <code>main</code>）が選ばれている</li>
+<li><strong>フォルダ</strong>の指定が、<code>index.html</code> を置いた場所と合っている<ul>
+<li>リポジトリの一番上に置いた → <code>/ (root)</code></li>
+<li><code>docs</code> フォルダの中に置いた → <code>/docs</code></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>よくある失敗</strong>：<code>docs</code> フォルダに <code>index.html</code> があるのに <code>/ (root)</code> を選んでいる（またはその逆）。この場合は「File not found」になります。</p>
+</blockquote>
+<h2>チェック2：反映が終わっているか</h2>
+<p>設定を保存してから公開されるまで、1〜数分かかります。リポジトリの <strong>Actions</strong> タブで「pages build and deployment」の処理を確認できます。</p>
+<ul>
+<li>黄色（実行中）→ 終わるまで待つ</li>
+<li>緑（成功）→ 次のチェックへ</li>
+<li>赤（失敗）→ 処理を開いて、エラーの内容を確認する</li>
+</ul>
+<h2>チェック3：URLは正しいか</h2>
+<p>GitHub PagesのURLは、リポジトリの種類によって形が違います。</p>
+<table>
+<thead>
+<tr>
+<th>リポジトリ名</th>
+<th>公開URL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ユーザー名.github.io</code></td>
+<td><code>https://ユーザー名.github.io/</code></td>
+</tr>
+<tr>
+<td>それ以外（例：<code>my-site</code>）</td>
+<td><code>https://ユーザー名.github.io/my-site/</code></td>
+</tr>
+</tbody></table>
+<p>ユーザー名の綴りの間違いや、リポジトリ名の大文字・小文字の違いにも注意してください。</p>
+<h2>チェック4：トップページのファイル名は <code>index.html</code> か</h2>
+<ul>
+<li><code>Index.html</code>（大文字）、<code>index.htm</code>、<code>home.html</code> などでは、トップページとして表示されません</li>
+<li><code>index.html.txt</code> のように、拡張子が二重になっていないかも確認します。パソコンの設定で拡張子が非表示になっていると気づきにくいポイントです</li>
+</ul>
+<h2>チェック5：リンクやパスの書き方は正しいか</h2>
+<p>トップページは表示されるのに、<strong>ほかのページや画像だけが404になる</strong>場合は、パスの書き方が原因のことが多いです。</p>
+<ul>
+<li><code>/about.html</code> のように<strong>先頭がスラッシュ</strong>だと、<code>ユーザー名.github.io/about.html</code> を探しに行ってしまい、<code>/my-site/</code> が抜けます。<code>about.html</code> や <code>./about.html</code> のような相対パスにします</li>
+<li>ファイル名の<strong>大文字・小文字</strong>は区別されます（<code>About.html</code> と <code>about.html</code> は別物です）</li>
+<li>日本語やスペースを含むファイル名は避け、半角英数字とハイフンにすると安全です</li>
+</ul>
+<h2>チェック6：リポジトリは公開（Public）になっているか</h2>
+<p>無料プランでは、GitHub Pagesを使えるのは基本的に Public のリポジトリです。Private にしている場合は、Settings の一番下にある「Danger Zone」で公開範囲を確認してください。</p>
+<h2>チェック7：独自ドメインの設定でぶつかっていないか</h2>
+<p>独自ドメインを設定している場合は、次の点も確認します。</p>
+<ul>
+<li>Settings → Pages の <strong>Custom domain</strong> に入力したドメインと、DNSの設定が一致している</li>
+<li>リポジトリにある <code>CNAME</code> ファイルを誤って消していない</li>
+<li>DNSの反映には時間がかかることがある</li>
+</ul>
+<p>詳しい手順は「<a href="../custom-domain-github-pages/">独自ドメインの取り方とGitHub Pagesへの設定方法</a>」で解説しています。</p>
+<h2>それでも直らないときは</h2>
+<ul>
+<li>ブラウザのキャッシュが原因のことがあります。<strong>シークレットウィンドウ</strong>で開いて確認しましょう</li>
+<li>AIに相談するときは、「GitHub Pagesで404が出る」だけでなく、<strong>リポジトリのファイル構成・Pagesの設定・開いたURL・表示された文言</strong>をまとめて伝えると、原因を特定してもらいやすくなります</li>
+</ul>
+<h2>まとめ</h2>
+<ol>
+<li>Pagesの設定（ブランチとフォルダ）を確認する</li>
+<li>Actionsで反映が終わっているか確認する</li>
+<li>URL・ファイル名・パスの書き方を確認する</li>
+</ol>
+<p>これから公開する人は「<a href="../github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法</a>」もあわせてどうぞ。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=GitHub%20Pages%E3%81%A7404%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%8C%E5%87%BA%E3%82%8B%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88%E3%80%90%E5%8E%9F%E5%9B%A0%E5%88%A5%E3%81%AE%E7%9B%B4%E3%81%97%E6%96%B9%E3%80%91&url=https%3A%2F%2Fazumashunsuke0803-lang.github.io%2Fai-blog%2Fgithub-pages-404-checklist%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/start-wordpress-blog/">WordPressブログの始め方【初心者向け】レンタルサーバー選びから最初の記事公開まで</a></li><li><a href="/ai-blog/add-contact-form-google-forms/">AIで作ったWebサイトにお問い合わせフォームをつける方法【Googleフォームで無料・サーバー不要】</a></li><li><a href="/ai-blog/github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】</a></li><li><a href="/ai-blog/ai-website-prompt-template/">AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>

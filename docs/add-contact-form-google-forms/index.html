@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIで作ったWebサイトにお問い合わせフォームをつける方法【Googleフォームで無料・サーバー不要】｜AIつくるラボ</title>
+<meta name="description" content="GitHub Pagesなど、HTMLだけのサイトにお問い合わせフォームを設置する方法を解説。Googleフォームを使えば無料で、メール通知まで設定できます。">
+<link rel="canonical" href="https://azumashunsuke0803-lang.github.io/ai-blog/add-contact-form-google-forms/">
+<meta property="og:title" content="AIで作ったWebサイトにお問い合わせフォームをつける方法【Googleフォームで無料・サーバー不要】｜AIつくるラボ"><meta property="og:description" content="GitHub Pagesなど、HTMLだけのサイトにお問い合わせフォームを設置する方法を解説。Googleフォームを使えば無料で、メール通知まで設定できます。">
+<meta property="og:url" content="https://azumashunsuke0803-lang.github.io/ai-blog/add-contact-form-google-forms/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AIで作ったWebサイトにお問い合わせフォームをつける方法【Googleフォームで無料・サーバー不要】","datePublished":"2026-12-01","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"GitHub Pagesなど、HTMLだけのサイトにお問い合わせフォームを設置する方法を解説。Googleフォームを使えば無料で、メール通知まで設定できます。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-12-01</p>
+<h1>AIで作ったWebサイトにお問い合わせフォームをつける方法【Googleフォームで無料・サーバー不要】</h1>
+<p>AIに作ってもらったWebサイトに「お問い合わせフォーム」をつけたい。ところが、GitHub PagesのようなHTMLだけのサイトでは、フォームの送信内容を受け取る仕組みを自分で用意できません。</p>
+<p>そこでおすすめなのが <strong>Googleフォーム</strong> です。無料で使えて、サーバーの知識もいりません。この記事では、フォームの作り方からサイトへの設置、メール通知の設定までを解説します。</p>
+<h2>なぜHTMLだけではフォームが動かないのか</h2>
+<p>フォームの「送信」ボタンを押したとき、入力された内容を受け取って保存したりメールで送ったりするのは、<strong>サーバー側で動くプログラム</strong>の役目です。GitHub Pagesは、HTML・CSS・JavaScriptのファイルをそのまま表示するだけなので、この処理ができません。</p>
+<p>そこで、受け取りの処理を外部のサービス（今回はGoogleフォーム）にまかせます。</p>
+<h2>手順1：Googleフォームを作る</h2>
+<ol>
+<li>Googleアカウントでログインし、Googleフォームを開きます</li>
+<li>「空白のフォーム」を選びます</li>
+<li>タイトルを「お問い合わせ」などにします</li>
+<li>質問を追加します。最低限、次の3つがあれば十分です</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>質問</th>
+<th>形式</th>
+<th>必須</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>お名前</td>
+<td>記述式</td>
+<td>任意</td>
+</tr>
+<tr>
+<td>メールアドレス</td>
+<td>記述式（回答の検証でメールアドレスを指定）</td>
+<td>必須</td>
+</tr>
+<tr>
+<td>お問い合わせ内容</td>
+<td>段落</td>
+<td>必須</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>ポイント</strong>：入力項目は少ないほど送ってもらいやすくなります。電話番号や住所など、本当に必要でない情報は聞かないようにしましょう。</p>
+</blockquote>
+<h2>手順2：回答をメールで受け取れるようにする</h2>
+<ol>
+<li>フォームの編集画面で <strong>「回答」</strong> タブを開きます</li>
+<li>右上の「︙」（その他）メニューから <strong>「新しい回答についてのメール通知を受け取る」</strong> をオンにします</li>
+</ol>
+<p>これで、問い合わせが届くたびにメールで通知されます。回答の一覧は、同じ「回答」タブやスプレッドシートで確認できます。</p>
+<h2>手順3：サイトに設置する</h2>
+<p>設置のしかたは2通りあります。</p>
+<h3>方法A：リンクを貼る（いちばんかんたん）</h3>
+<ol>
+<li>フォームの右上の <strong>「送信」</strong> を押し、リンクのアイコンを選んでURLをコピーします</li>
+<li>サイトのHTMLに、次のようにリンクを入れます</li>
+</ol>
+<pre><code class="language-html">&lt;a href=&quot;ここにフォームのURL&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;お問い合わせはこちら&lt;/a&gt;
+</code></pre>
+<h3>方法B：ページの中に埋め込む</h3>
+<ol>
+<li>「送信」→ <strong><code>&lt; &gt;</code>（埋め込み）</strong> のアイコンを選び、表示された <code>&lt;iframe ...&gt;</code> のコードをコピーします</li>
+<li>お問い合わせページのHTMLに貼り付けます</li>
+<li>スマホで見たときに横にはみ出さないよう、<code>width</code> を <code>100%</code> に書き換えます</li>
+</ol>
+<pre><code class="language-html">&lt;iframe src=&quot;（コピーしたURL）&quot; width=&quot;100%&quot; height=&quot;900&quot; frameborder=&quot;0&quot;&gt;読み込んでいます…&lt;/iframe&gt;
+</code></pre>
+<blockquote>
+<p>AIに頼むなら、「このiframeを、スマホでもはみ出さないように、お問い合わせページに組み込んで」と、コピーしたコードと一緒に伝えるとスムーズです。</p>
+</blockquote>
+<h2>注意しておきたいこと</h2>
+<ul>
+<li><strong>フォームの公開範囲</strong>：設定で「ログインが必要」になっていると、Googleアカウントを持っていない人が送信できません。誰でも送れるように設定を確認しましょう</li>
+<li><strong>個人情報の扱い</strong>：届いた内容には個人情報が含まれます。回答のスプレッドシートを他の人と共有しないよう注意してください</li>
+<li><strong>プライバシーポリシー</strong>：問い合わせで個人情報を受け取ることを、サイトのプライバシーポリシーに書いておくと安心です</li>
+</ul>
+<h2>もっと本格的なフォームが必要になったら</h2>
+<ul>
+<li>送信後に自動返信メールを送りたい</li>
+<li>フォームのデザインをサイトと完全にそろえたい</li>
+<li>予約や決済と連携したい</li>
+</ul>
+<p>このような場合は、WordPressとフォーム用のプラグインを使う方法が一般的です。WordPressを動かすにはレンタルサーバーが必要です。違いは「<a href="../free-hosting-vs-rental-server/">無料公開とレンタルサーバーはどっちがいい？</a>」を参考にしてください。</p>
+<p class="cta"><a class="btn" href="https://www.xserver.ne.jp/" rel="noopener" target="_blank">エックスサーバーの料金・キャンペーンを見る →</a></p>
+
+<h2>まとめ</h2>
+<ol>
+<li>Googleフォームで「お名前・メール・内容」の3項目のフォームを作る</li>
+<li>「新しい回答についてのメール通知」をオンにする</li>
+<li>リンクを貼るか、iframeでページに埋め込む</li>
+</ol>
+<p>サーバーを用意しなくても、これだけでお問い合わせを受け付けられるようになります。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=AI%E3%81%A7%E4%BD%9C%E3%81%A3%E3%81%9FWeb%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AB%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%82%92%E3%81%A4%E3%81%91%E3%82%8B%E6%96%B9%E6%B3%95%E3%80%90Google%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%A7%E7%84%A1%E6%96%99%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E4%B8%8D%E8%A6%81%E3%80%91&url=https%3A%2F%2Fazumashunsuke0803-lang.github.io%2Fai-blog%2Fadd-contact-form-google-forms%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/start-wordpress-blog/">WordPressブログの始め方【初心者向け】レンタルサーバー選びから最初の記事公開まで</a></li><li><a href="/ai-blog/github-pages-404-checklist/">GitHub Pagesで404エラーが出るときのチェックリスト【原因別の直し方】</a></li><li><a href="/ai-blog/github-pages-free-publish/">AIに作ってもらったWebサイトを無料で公開する方法【GitHub Pages・画面どおりの手順】</a></li><li><a href="/ai-blog/ai-website-prompt-template/">AIにWebサイトを作ってもらう指示（プロンプト）の書き方【コピペで使えるテンプレート付き】</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>
