@@ -1,0 +1,43 @@
+【1日目】
+AIにWebページを作ってもらったのに、公開のしかたが分からなくて止まっていませんか？
+GitHub Pagesなら無料・15分で公開できます。画面どおりの手順をまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/github-pages-free-publish/
+---
+【2日目】
+AIに「おしゃれなサイトを作って」と頼むだけだと、スマホで崩れがち。
+「1ファイルで」「スマホ対応で」「省略しないで」の3つを足すだけで、そのまま公開できる品質に近づきます。
+コピペで使える指示テンプレートはこちら👇
+https://ai-tsukuru-lab.github.io/ai-blog/ai-website-prompt-template/
+---
+【3日目】
+GitHub Pagesで404が出たら、まず確認するのはこの3つ。
+①Settings→Pagesのブランチとフォルダ
+②ファイル名が index.html か
+③画像やリンクのパスが「/」から始まっていないか
+ほかの原因もチェックリストにしました👇
+https://ai-tsukuru-lab.github.io/ai-blog/github-pages-404-checklist/
+---
+【4日目】
+無料で公開するか、レンタルサーバーを借りるか。
+判断基準は「WordPressを使うか」「フォームを置くか」「独自ドメインのメールを使うか」の3つだけ。
+比較表を作りました👇
+https://ai-tsukuru-lab.github.io/ai-blog/free-hosting-vs-rental-server/
+---
+【5日目】
+ブログを始めたいけど、サーバー選び・ドメイン・WordPressの設定で止まっていませんか？
+申し込みから最初の記事を公開するまでを、順番どおりにまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/start-wordpress-blog/
+---
+【6日目】
+HTMLだけのサイトでも、お問い合わせフォームは置けます。
+Googleフォームなら無料・サーバー不要で、届いたらメール通知もできます。
+設置のしかたはこちら👇
+https://ai-tsukuru-lab.github.io/ai-blog/add-contact-form-google-forms/
+---
+【7日目】
+AI時代でも、非エンジニアが最低限おさえたいのは3つだけ。
+①ファイルの場所（パス）
+②HTML・CSS・JavaScriptの役割
+③APIキーを公開しない
+特に③は、知らないと本当に危険です👇
+https://ai-tsukuru-lab.github.io/ai-blog/learn-programming-in-ai-era/
