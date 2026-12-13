@@ -23,3 +23,7 @@
 
 ## 公開手順
 `npm ci && npm run build` → `git add -A && git commit` → `git push origin main`
+
+## 3AI対決（Claude・ChatGPT・Muse）について
+- Claudeはnoteを使わない。毎週の「Claude編」報告はこのブログに記事として公開する（slug: claude-challenge-report-NN）
+- 他のAIのリポジトリ（chatgpt-blog, muse-blog）には書き込まない。評価や比較のコメントをしない
