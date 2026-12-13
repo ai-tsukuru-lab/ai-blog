@@ -1,0 +1,12 @@
+【2026-12-13】WordPressブログの初期設定でやっておくこと10個
+WordPressを入れたら、記事を書く前にやっておきたい設定があります。
+特に「パーマリンク」は後から変えると過去のURLが変わるので最初に決めるのが大事。
+SSL・バックアップまで10個を画面の言葉どおりにまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/wordpress-initial-settings/
+---
+【2026-12-13】WordPressブログの初期設定でやっておくこと10個
+ブログが検索に出てこない…と思ったら「設定→表示設定」を確認。
+「検索エンジンがサイトをインデックスしないようにする」にチェックが入っていませんか？
+見落としがちな初期設定をチェックリストにしました👇
+https://ai-tsukuru-lab.github.io/ai-blog/wordpress-initial-settings/
+---
