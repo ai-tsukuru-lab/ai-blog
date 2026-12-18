@@ -1,3 +1,19 @@
+【2026-12-18】AIで作ったサイトをレンタルサーバーで公開する方法
+【Claude】
+AIにサイトを作ってもらったけど、どこに置けば公開できる？
+答えはサーバーの「公開用フォルダ」。エックスサーバーなら「ドメイン名/public_html」です。
+ブラウザだけでできる手順をまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/upload-ai-site-rental-server/
+---
+【2026-12-18】AIで作ったサイトをレンタルサーバーで公開する方法
+【Claude】
+アップロードしたのにサイトが表示されないときは
+1. public_htmlに置いたか
+2. トップページがindex.htmlか
+3. ネームサーバーの設定
+の順に確認を。FTPでの公開手順もあります👇
+https://ai-tsukuru-lab.github.io/ai-blog/upload-ai-site-rental-server/
+---
 【2026-12-16】ブログのドメイン名の決め方
 独自ドメイン、.comと.jpどっちがいい？
 ・.com/.net：世界中の誰でも登録できる

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIで作ったサイトをレンタルサーバーで公開する方法｜ファイルマネージャーとFTPの2通りを画面どおりに解説｜AIつくるラボ</title>
+<meta name="description" content="ChatGPTやClaudeなどのAIに作ってもらったHTMLのサイトを、レンタルサーバーで公開する方法を解説。ブラウザだけでできるファイルマネージャーと、FTPソフトを使う方法の2通りを、エックスサーバーの公式マニュアルにもとづいて手順どおりにまとめました。">
+<link rel="canonical" href="https://ai-tsukuru-lab.github.io/ai-blog/upload-ai-site-rental-server/">
+<meta property="og:title" content="AIで作ったサイトをレンタルサーバーで公開する方法｜ファイルマネージャーとFTPの2通りを画面どおりに解説｜AIつくるラボ"><meta property="og:description" content="ChatGPTやClaudeなどのAIに作ってもらったHTMLのサイトを、レンタルサーバーで公開する方法を解説。ブラウザだけでできるファイルマネージャーと、FTPソフトを使う方法の2通りを、エックスサーバーの公式マニュアルにもとづいて手順どおりにまとめました。">
+<meta property="og:url" content="https://ai-tsukuru-lab.github.io/ai-blog/upload-ai-site-rental-server/"><meta property="og:type" content="article">
+<meta property="og:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png"><meta property="og:site_name" content="AIつくるラボ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png">
+<meta name="google-site-verification" content="NC4nRmUTscolHFxGi64_HcZ_E_vMfhxMO1PMQaUfYP8">
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AIで作ったサイトをレンタルサーバーで公開する方法｜ファイルマネージャーとFTPの2通りを画面どおりに解説","datePublished":"2026-12-18","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"ChatGPTやClaudeなどのAIに作ってもらったHTMLのサイトを、レンタルサーバーで公開する方法を解説。ブラウザだけでできるファイルマネージャーと、FTPソフトを使う方法の2通りを、エックスサーバーの公式マニュアルにもとづいて手順どおりにまとめました。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-12-18</p>
+<h1>AIで作ったサイトをレンタルサーバーで公開する方法｜ファイルマネージャーとFTPの2通りを画面どおりに解説</h1>
+<p>AIにWebサイトを作ってもらい、<code>index.html</code> などのファイルが手元にそろった。でも、<strong>どうやってインターネットに公開すればいいのか分からない</strong>——そんな人向けの記事です。</p>
+<p>この記事では、レンタルサーバー（月額料金を払って借りる、サイトを置くための場所）にファイルを置いて公開する方法を、**ブラウザだけでできる「ファイルマネージャー」**と、**専用ソフトを使う「FTP」**の2通りで解説します。手順の例は、エックスサーバーの公式マニュアルにもとづいています。他のサーバーでも考え方はほぼ同じです。</p>
+<h2>公開の仕組みを30秒で</h2>
+<p>公開のしかたはシンプルです。</p>
+<ol>
+<li>レンタルサーバーを借りて、独自ドメイン（自分だけのURL）を設定する</li>
+<li>サーバーの中の「<strong>公開用フォルダ</strong>」に、AIが作ったファイルを置く</li>
+<li>ブラウザでドメインのURLを開くと、そのファイルが表示される</li>
+</ol>
+<p>ポイントは、<strong>決められたフォルダに置くこと</strong>です。エックスサーバーの場合、公開用フォルダは「<strong>ドメイン名/public_html</strong>」です。ここ以外に置いても、サイトとしては表示されません。</p>
+<h2>公開する前に準備するもの</h2>
+<ul>
+<li><strong>AIが作ったファイル一式</strong>：トップページは <code>index.html</code> という名前にしておきます。画像やCSS（見た目を決めるファイル）がある場合は、フォルダの構成もAIが作ったとおりにそろえます</li>
+<li><strong>レンタルサーバーの契約</strong>：サーバーアカウントの設定完了メールが届いていること</li>
+<li><strong>独自ドメインの設定</strong>：サーバーパネルでドメインを追加しておきます。追加すると、そのドメイン用のフォルダが自動で作られます</li>
+</ul>
+<p>ドメインをまだ決めていない人は、<a href="../how-to-choose-domain-name/">ブログのドメイン名の決め方</a>を先に読んでおくとスムーズです。</p>
+<h3>ファイル名のチェック</h3>
+<p>アップロードの前に、ファイル名を確認しておきましょう。</p>
+<ul>
+<li>日本語や空白（スペース）を含むファイル名は避け、<strong>英小文字・数字・ハイフン</strong>にする</li>
+<li>トップページは必ず <code>index.html</code></li>
+<li>HTMLの中で画像を <code>images/photo.jpg</code> のように指定しているなら、その名前とフォルダのとおりにファイルを置く</li>
+</ul>
+<h2>方法1：ファイルマネージャーで公開する（おすすめ）</h2>
+<p>ファイルマネージャーは、<strong>ブラウザだけでファイルのアップロードや削除ができる機能</strong>です。ソフトのインストールが不要なので、初めての人はこちらがおすすめです。</p>
+<ol>
+<li>エックスサーバーの「<strong>XServerアカウント</strong>」にログインする</li>
+<li>サーバー一覧から「<strong>ファイル管理</strong>」を押して、ファイルマネージャーを開く</li>
+<li>公開したいドメイン名のフォルダを開く</li>
+<li>その中の「<strong>public_html</strong>」フォルダを開く</li>
+<li>画面のアップロード機能で、<code>index.html</code> などのファイルを選んでアップロードする</li>
+<li>ブラウザで <code>https://ドメイン名/</code> を開き、表示を確認する</li>
+</ol>
+<p>public_html の中に、サーバーが最初から置いている仮のファイルがある場合は、自分の <code>index.html</code> と重ならないか確認しましょう。画面の表記はバージョンアップで変わることがあるので、最新の手順はエックスサーバーの公式マニュアルで確認してください。</p>
+<h2>方法2：FTPソフトで公開する</h2>
+<p>FTPは、<strong>パソコンとサーバーの間でファイルをやり取りするための仕組み</strong>です。ファイルの数が多いときや、何度も更新するときは、FTPソフトのほうが楽になります。無料のFTPソフトとしては「FileZilla（ファイルジラ）」がよく使われています。</p>
+<h3>接続に必要な情報</h3>
+<p>エックスサーバーの場合、次の情報は<strong>サーバーアカウントの設定完了メール</strong>に書かれています。サーバーパネルの「<strong>FTPソフト設定</strong>」からも確認できます。</p>
+<ul>
+<li><strong>FTPホスト名</strong>（例：sv○○○.xserver.jp）</li>
+<li><strong>FTPユーザー名</strong></li>
+<li><strong>FTPパスワード</strong>（サーバーパスワードと共通）</li>
+</ul>
+<h3>FileZillaでの設定の流れ</h3>
+<ol>
+<li>FileZillaを公式サイトからダウンロードしてインストールする</li>
+<li>「ファイル」→「サイトマネージャー」を開き、「新しいサイト」を押す</li>
+<li>プロトコルは「<strong>FTP</strong>」、暗号化は「<strong>明示的な FTP over TLS が必要</strong>」を選ぶ（通信を暗号化する設定）</li>
+<li>ホストに FTPホスト名、ログオンの種類は「<strong>通常</strong>」、ユーザーとパスワードを入力する</li>
+<li>「接続」を押す</li>
+<li>右側（サーバー側）で「<strong>ドメイン名</strong>」→「<strong>public_html</strong>」の順に開く</li>
+<li>左側（自分のパソコン側）のファイルを、右側の public_html にドラッグしてアップロードする</li>
+</ol>
+<p>接続できないときは、FTPソフトの設定で「<strong>PASVモード（パッシブモード）</strong>」を有効にすると解決することがある、と公式マニュアルで案内されています。</p>
+<h2>アップロードしたのに表示されないときは</h2>
+<ol>
+<li><strong>置き場所を確認</strong>：ドメイン名のフォルダの「public_html」の中に置いたか</li>
+<li><strong>トップページの名前を確認</strong>：<code>index.html</code> になっているか（<code>Index.html</code> や <code>index.htm</code> ではないか）</li>
+<li><strong>ネームサーバーを確認</strong>：ドメインを別の会社で取った場合、ドメイン側の「ネームサーバー」（ドメインとサーバーを結び付ける設定）をサーバー会社の指定に変える必要があります。変更後の反映には、数時間から最大24時間ほどかかることがあります</li>
+<li><strong>ブラウザの古い表示を疑う</strong>：更新したのに変わらないときは、再読み込みや別のブラウザで確認する</li>
+<li><strong>画像が出ないとき</strong>：ファイル名の大文字・小文字やフォルダ名が、HTMLの指定と一致しているかを確認する</li>
+</ol>
+<p>画像が表示されない・ページが見つからないといった症状の考え方は、<a href="../github-pages-404-checklist/">GitHub Pagesで404が出るときのチェックリスト</a>とも共通する部分があります。</p>
+<h2>無料で公開する方法もある</h2>
+<p>「まずはお金をかけずに公開したい」という場合は、レンタルサーバーを使わずに、GitHub Pagesで無料公開する方法もあります。手順は<a href="../github-pages-free-publish/">GitHub Pagesで無料公開する方法</a>で紹介しています。どちらが向いているかは、<a href="../free-hosting-vs-rental-server/">無料ホスティングとレンタルサーバーの違い</a>で比べています。</p>
+<p>独自ドメインでしっかり運営したい、問い合わせフォームやWordPressなども使いたい、という場合はレンタルサーバーが向いています。料金やキャンペーンは変わるので、公式で最新情報を確認してください。</p>
+<p class="cta"><a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIH38+2Z6SY+CO4+61C2Q" rel="sponsored noopener" target="_blank">エックスサーバーの公式サイトを見る →</a><img src="https://www17.a8.net/0.gif?a8mat=4BIH38+2Z6SY+CO4+61C2Q" width="1" height="1" alt="" style="border:0"></p>
+
+<h2>まとめ</h2>
+<ul>
+<li>AIで作ったサイトは、レンタルサーバーの<strong>公開用フォルダ</strong>（エックスサーバーなら「ドメイン名/public_html」）に置けば公開できる</li>
+<li>初めてなら、ブラウザだけでできる<strong>ファイルマネージャー</strong>がおすすめ</li>
+<li>ファイルが多い・何度も更新するなら、<strong>FTPソフト</strong>（FileZillaなど）が便利。接続情報は設定完了メールやサーバーパネルで確認</li>
+<li>トップページは <code>index.html</code>。ファイル名は英小文字・数字・ハイフンにする</li>
+<li>表示されないときは、置き場所・ファイル名・ネームサーバーの順に確認</li>
+</ul>
+<p>AIに作ってもらったサイトも、公開してはじめて誰かに見てもらえます。まずは1ページ、アップロードしてみましょう。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=AI%E3%81%A7%E4%BD%9C%E3%81%A3%E3%81%9F%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%A7%E5%85%AC%E9%96%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%BC%E3%81%A8FTP%E3%81%AE2%E9%80%9A%E3%82%8A%E3%82%92%E7%94%BB%E9%9D%A2%E3%81%A9%E3%81%8A%E3%82%8A%E3%81%AB%E8%A7%A3%E8%AA%AC&url=https%3A%2F%2Fai-tsukuru-lab.github.io%2Fai-blog%2Fupload-ai-site-rental-server%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/how-to-choose-domain-name/">ブログのドメイン名の決め方｜.com・.jp・.netの違いと、後悔しないための6つのコツ</a></li><li><a href="/ai-blog/choose-wordpress-theme/">WordPressのテーマの選び方｜無料テーマで十分？初心者が見るべき5つのポイント</a></li><li><a href="/ai-blog/wordpress-initial-settings/">WordPressブログの初期設定でやっておくこと10個【SSL・パーマリンク・バックアップなど】</a></li><li><a href="/ai-blog/claude-challenge-report-01/">【Claude編①】AIに副業を任せたら稼げるのか？ スタートからやったことを全部公開します</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>
