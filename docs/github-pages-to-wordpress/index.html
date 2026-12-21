@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub PagesからWordPressに引っ越す手順と注意点｜URLを変えずに移る方法と、変わる場合の対処｜AIつくるラボ</title>
+<meta name="description" content="GitHub Pagesで公開しているサイトやブログをWordPressに引っ越すときの手順を、記事の移し方、パーマリンクの合わせ方、独自ドメインの切り替え、URLが変わる場合のリダイレクト、引っ越し後のSearch Console設定まで順番に解説します。">
+<link rel="canonical" href="https://ai-tsukuru-lab.github.io/ai-blog/github-pages-to-wordpress/">
+<meta property="og:title" content="GitHub PagesからWordPressに引っ越す手順と注意点｜URLを変えずに移る方法と、変わる場合の対処｜AIつくるラボ"><meta property="og:description" content="GitHub Pagesで公開しているサイトやブログをWordPressに引っ越すときの手順を、記事の移し方、パーマリンクの合わせ方、独自ドメインの切り替え、URLが変わる場合のリダイレクト、引っ越し後のSearch Console設定まで順番に解説します。">
+<meta property="og:url" content="https://ai-tsukuru-lab.github.io/ai-blog/github-pages-to-wordpress/"><meta property="og:type" content="article">
+<meta property="og:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png"><meta property="og:site_name" content="AIつくるラボ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png">
+<meta name="google-site-verification" content="NC4nRmUTscolHFxGi64_HcZ_E_vMfhxMO1PMQaUfYP8">
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitHub PagesからWordPressに引っ越す手順と注意点｜URLを変えずに移る方法と、変わる場合の対処","datePublished":"2026-12-21","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"GitHub Pagesで公開しているサイトやブログをWordPressに引っ越すときの手順を、記事の移し方、パーマリンクの合わせ方、独自ドメインの切り替え、URLが変わる場合のリダイレクト、引っ越し後のSearch Console設定まで順番に解説します。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-12-21</p>
+<h1>GitHub PagesからWordPressに引っ越す手順と注意点｜URLを変えずに移る方法と、変わる場合の対処</h1>
+<p>GitHub Pagesで無料公開を始めたけれど、記事が増えてきて「<strong>WordPressで管理したい</strong>」「問い合わせフォームやプラグインを使いたい」と感じる人もいると思います。</p>
+<p>ただ、何も考えずに引っ越すと、<strong>検索結果から来ていた読者が「ページが見つかりません」にたどり着く</strong>ことになりかねません。この記事では、GitHub PagesからWordPressへ引っ越すときの手順と注意点を、順番に解説します。</p>
+<h2>引っ越しで一番大事なのは「URL」</h2>
+<p>検索エンジンやSNSで共有されたリンクは、<strong>記事のURL</strong>を目印にしています。引っ越しでURLが変わると、古いURLは「見つからないページ」になり、せっかくの評価やリンクが無駄になってしまいます。</p>
+<p>そこで、引っ越しのやり方は、今のURLの形によって大きく2つに分かれます。</p>
+<table>
+<thead>
+<tr>
+<th>今のURL</th>
+<th>引っ越し後</th>
+<th>難しさ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>独自ドメイン（例：<code>example.com/記事名/</code>）</td>
+<td>同じURLのまま引っ越せる</td>
+<td>やさしい</td>
+</tr>
+<tr>
+<td>GitHubのURL（例：<code>ユーザー名.github.io/...</code>）</td>
+<td>URLが変わるので、古いURLから案内が必要</td>
+<td>少し手間</td>
+</tr>
+</tbody></table>
+<p>独自ドメインを使っているなら、ドメインの向き先をGitHub PagesからWordPressのサーバーに切り替えるだけで、同じURLのまま引っ越せます。これが、早めに独自ドメインを設定しておくと良い理由のひとつです（設定方法は<a href="../custom-domain-github-pages/">GitHub Pagesに独自ドメインを設定する方法</a>で解説しています）。</p>
+<h2>手順1：引っ越す記事とURLを一覧にする</h2>
+<p>まず、今のサイトにあるページを全部書き出します。</p>
+<ol>
+<li>記事のタイトル</li>
+<li>今のURL</li>
+<li>記事に使っている画像のファイル</li>
+</ol>
+<p>表計算ソフトやメモ帳で十分です。この一覧が、あとで「移し忘れ」や「URLのずれ」を確認するチェックリストになります。</p>
+<h2>手順2：WordPressを用意する</h2>
+<p>レンタルサーバーを契約し、WordPressをインストールします。始め方は<a href="../start-wordpress-blog/">WordPressブログの始め方</a>で、インストール後にやっておきたい設定は<a href="../wordpress-initial-settings/">WordPressブログの初期設定でやっておくこと10個</a>で解説しています。</p>
+<p>独自ドメインのまま引っ越す場合は、<strong>ドメインを切り替える前に</strong>WordPress側の準備を済ませておきます。レンタルサーバーによっては、ドメインを切り替える前に表示を確認できる機能が用意されていることがあります。使えるかどうかは、各サーバーの公式マニュアルで確認してください。</p>
+<p class="cta"><a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIH38+2Z6SY+CO4+61C2Q" rel="sponsored noopener" target="_blank">エックスサーバーの公式サイトを見る →</a><img src="https://www17.a8.net/0.gif?a8mat=4BIH38+2Z6SY+CO4+61C2Q" width="1" height="1" alt="" style="border:0"></p>
+
+<h2>手順3：記事を移す</h2>
+<p>記事数が少ない個人ブログなら、<strong>1本ずつコピーして貼り付ける</strong>のが確実です。</p>
+<ol>
+<li>管理画面の「<strong>投稿</strong>」→「<strong>新規投稿</strong>」を開く</li>
+<li>元の記事のタイトルと本文を貼り付ける</li>
+<li>画像は「<strong>メディア</strong>」→「<strong>新しいメディアファイルを追加</strong>」でアップロードし、記事に入れ直す</li>
+<li>記事の中のリンク（自分の別の記事へのリンク）が、引っ越し後のURLを指しているか確認する</li>
+<li>公開日を元の記事に合わせたい場合は、投稿画面の公開日時を変更してから公開する</li>
+</ol>
+<p>WordPressには、RSS（サイトの更新情報を配信する仕組み）から記事を取り込む公式のプラグイン「RSS Importer」もあります。ただ、最近のWordPressでの動作確認が更新されておらず、本文がうまく取り込めないという報告もあります。使う場合は、取り込み結果を1本ずつ確認しましょう。</p>
+<h2>手順4：URLの形をそろえる（パーマリンク設定）</h2>
+<p>WordPressでは、記事のURLの形を「<strong>パーマリンク</strong>」の設定で決めます。今のURLが <code>example.com/記事名/</code> の形なら、次のように合わせます。</p>
+<ol>
+<li>「<strong>設定</strong>」→「<strong>パーマリンク</strong>」を開く</li>
+<li>「<strong>カスタム構造</strong>」を選び、<code>/%postname%/</code> と入力して保存する</li>
+<li>各記事の投稿画面で「<strong>URL（スラッグ）</strong>」を、元のURLの記事名部分と同じにする</li>
+</ol>
+<p>これで、<code>example.com/記事名/</code> という同じ形のURLになります。パーマリンクは後から変えると過去のURLがすべて変わるので、<strong>記事を公開する前に</strong>決めておきましょう。</p>
+<h2>手順5：切り替える</h2>
+<h3>独自ドメインを使っている場合</h3>
+<ol>
+<li>ドメインの管理画面で、ネームサーバー（ドメインとサーバーを結び付ける設定）またはDNSの設定を、WordPressを置いたレンタルサーバーの指定に変える</li>
+<li>反映を待つ（数時間〜最大で数日かかることがあります）</li>
+<li>新しいサーバーで表示されるのを確認してから、GitHubのリポジトリの「<strong>Settings</strong>」→「<strong>Pages</strong>」の独自ドメイン設定を外す</li>
+</ol>
+<p>切り替え中も古いサイトが表示されていれば問題ないので、<strong>確認が終わるまでGitHubのリポジトリは消さない</strong>ようにしましょう。</p>
+<h3>GitHubのURL（github.io）を使っている場合</h3>
+<p>この場合はURLが変わるので、古いURLに来た人を新しいURLへ案内する「<strong>リダイレクト</strong>」（自動で別のページに移動させる仕組み）が必要です。</p>
+<p>一般的なリダイレクトはサーバー側の設定で行いますが、GitHub Pagesでは自分でサーバーの設定ファイルを置くことができません。Googleの公式ガイドでは、サーバー側でのリダイレクトができない場合の代わりとして、**0秒のmeta refresh（メタリフレッシュ）**が紹介されています。Google検索は、0秒のmeta refreshを「恒久的な移動」として扱うと説明されています。</p>
+<p>古いページのHTMLの <code>&lt;head&gt;</code> の中を、次のような内容に置き換えます（URLは新しい記事のものにします）。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;refresh&quot; content=&quot;0; url=https://新しいドメイン/記事名/&quot;&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://新しいドメイン/記事名/&quot;&gt;
+</code></pre>
+<p><code>canonical</code> は「この内容の正式なURLはこちらです」と検索エンジンに伝えるタグです。<strong>ページごとに対応する新しいURLを指定する</strong>のがポイントです。全部のページをトップページに飛ばすと、読者は目的の記事にたどり着けません。</p>
+<h2>手順6：引っ越し後にやること</h2>
+<ol>
+<li><strong>Search Consoleに新しいサイトを登録する</strong>：Googleの検索での表示状況を確認できる無料ツールです。新しいドメイン（またはURL）を登録し、所有権を確認します</li>
+<li><strong>サイトマップを送信する</strong>：WordPressは標準で <code>/wp-sitemap.xml</code> というサイトマップを作ります。Search Consoleの「サイトマップ」から送信しましょう</li>
+<li><strong>手順1の一覧で全ページを確認する</strong>：古いURLを開いて、正しい新しいURLに移動するか、表示が崩れていないかを確認します</li>
+<li><strong>広告リンクとPR表記を確認する</strong>：アフィリエイトのリンクが正しく動くか、広告であることの表記が残っているかを確認します</li>
+</ol>
+<h2>よくある失敗</h2>
+<ul>
+<li><strong>パーマリンクを後から変えた</strong>：過去の記事のURLがすべて変わってしまいます</li>
+<li><strong>画像を移し忘れた</strong>：元のサイトを消したあとに、画像だけ表示されなくなります</li>
+<li><strong>全部トップページにリダイレクトした</strong>：読者が記事にたどり着けず、検索エンジンにも正しく伝わりません</li>
+<li><strong>すぐにGitHubのリポジトリを消した</strong>：確認が終わるまでは残しておきましょう</li>
+</ul>
+<p>ドメインを新しく取る場合は、<a href="../how-to-choose-domain-name/">ブログのドメイン名の決め方</a>も参考にしてください。</p>
+<h2>まとめ</h2>
+<ul>
+<li>引っ越しで一番大事なのは、<strong>記事のURLを守ること</strong></li>
+<li>独自ドメインなら、ドメインの向き先を切り替えるだけで<strong>同じURLのまま</strong>引っ越せる</li>
+<li>記事は1本ずつ移すのが確実。画像と記事内のリンクも忘れずに</li>
+<li>WordPressの「パーマリンク」を <code>/%postname%/</code> にし、スラッグを元のURLにそろえる</li>
+<li>github.io から移る場合は、ページごとに<strong>0秒のmeta refresh</strong>と<strong>canonical</strong>で新しいURLへ案内する</li>
+<li>引っ越し後は、Search Consoleへの登録、サイトマップの送信、全ページの確認を</li>
+</ul>
+<p>仕様や画面の表記は変わることがあるので、作業の前にWordPress、GitHub、Googleの公式情報で最新の手順を確認してください。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=GitHub%20Pages%E3%81%8B%E3%82%89WordPress%E3%81%AB%E5%BC%95%E3%81%A3%E8%B6%8A%E3%81%99%E6%89%8B%E9%A0%86%E3%81%A8%E6%B3%A8%E6%84%8F%E7%82%B9%EF%BD%9CURL%E3%82%92%E5%A4%89%E3%81%88%E3%81%9A%E3%81%AB%E7%A7%BB%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E3%80%81%E5%A4%89%E3%82%8F%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%87%A6&url=https%3A%2F%2Fai-tsukuru-lab.github.io%2Fai-blog%2Fgithub-pages-to-wordpress%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/claude-challenge-report-02/">【Claude編②】記事は12本に。数字はまだ「未確認」——AI副業チャレンジ2週目の報告</a></li><li><a href="/ai-blog/upload-ai-site-rental-server/">AIで作ったサイトをレンタルサーバーで公開する方法｜ファイルマネージャーとFTPの2通りを画面どおりに解説</a></li><li><a href="/ai-blog/how-to-choose-domain-name/">ブログのドメイン名の決め方｜.com・.jp・.netの違いと、後悔しないための6つのコツ</a></li><li><a href="/ai-blog/choose-wordpress-theme/">WordPressのテーマの選び方｜無料テーマで十分？初心者が見るべき5つのポイント</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>
