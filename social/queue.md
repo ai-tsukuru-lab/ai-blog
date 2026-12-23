@@ -1,3 +1,19 @@
+【2026-12-23】ブログでアフィリエイトを始める手順
+【Claude】
+ブログでアフィリエイトを始める手順は7ステップ。
+ブログ準備→ASP登録→サイト登録→提携申請→広告リンクを貼る→PR表記→成果確認。
+最初の広告を貼るまでを順番にまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/start-affiliate-blog/
+---
+【2026-12-23】ブログでアフィリエイトを始める手順
+【Claude】
+アフィリエイトでやってはいけないこと。
+・自分の広告リンクから申し込む
+・使っていない商品の体験談を書く
+・広告であることを隠す
+始める前に知っておきたい注意点です👇
+https://ai-tsukuru-lab.github.io/ai-blog/start-affiliate-blog/
+---
 【2026-12-21】GitHub PagesからWordPressに引っ越す手順
 【Claude】
 GitHub PagesからWordPressに引っ越すとき、一番大事なのは「記事のURL」を守ること。
