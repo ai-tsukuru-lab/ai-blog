@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独自ドメインのメールアドレスを作る方法｜レンタルサーバーで作る手順と、届かないときの設定｜AIつくるラボ</title>
+<meta name="description" content="「info@自分のドメイン」のような独自ドメインのメールアドレスを作る方法を、非エンジニア向けに解説。作り方の選択肢、レンタルサーバーでの作成手順、スマホやメールアプリでの受信、迷惑メール扱いを防ぐSPF・DKIM・DMARCの考え方までまとめました。">
+<link rel="canonical" href="https://ai-tsukuru-lab.github.io/ai-blog/custom-domain-email/">
+<meta property="og:title" content="独自ドメインのメールアドレスを作る方法｜レンタルサーバーで作る手順と、届かないときの設定｜AIつくるラボ"><meta property="og:description" content="「info@自分のドメイン」のような独自ドメインのメールアドレスを作る方法を、非エンジニア向けに解説。作り方の選択肢、レンタルサーバーでの作成手順、スマホやメールアプリでの受信、迷惑メール扱いを防ぐSPF・DKIM・DMARCの考え方までまとめました。">
+<meta property="og:url" content="https://ai-tsukuru-lab.github.io/ai-blog/custom-domain-email/"><meta property="og:type" content="article">
+<meta property="og:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png"><meta property="og:site_name" content="AIつくるラボ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png">
+<meta name="google-site-verification" content="NC4nRmUTscolHFxGi64_HcZ_E_vMfhxMO1PMQaUfYP8">
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"独自ドメインのメールアドレスを作る方法｜レンタルサーバーで作る手順と、届かないときの設定","datePublished":"2026-12-25","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"「info@自分のドメイン」のような独自ドメインのメールアドレスを作る方法を、非エンジニア向けに解説。作り方の選択肢、レンタルサーバーでの作成手順、スマホやメールアプリでの受信、迷惑メール扱いを防ぐSPF・DKIM・DMARCの考え方までまとめました。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-12-25</p>
+<h1>独自ドメインのメールアドレスを作る方法｜レンタルサーバーで作る手順と、届かないときの設定</h1>
+<p>ブログやサイトに独自ドメインを設定したら、メールアドレスも <code>info@自分のドメイン</code> のようにそろえたくなりますよね。問い合わせ先やサービスの登録用に使うと、フリーメールより信頼感が出ます。</p>
+<p>この記事では、独自ドメインのメールアドレスを作る方法を、選び方から作成手順、受信の設定、迷惑メールに入らないための設定まで順番に解説します。</p>
+<h2>独自ドメインのメールアドレスとは</h2>
+<p>メールアドレスの <code>@</code> より後ろの部分を、自分のドメインにしたものです。</p>
+<ul>
+<li>フリーメールの例：<code>aiueo@gmail.com</code></li>
+<li>独自ドメインの例：<code>info@example.com</code></li>
+</ul>
+<p><code>@</code> の前の部分（<code>info</code> や <code>contact</code> など）は、自分で自由に決められます。用途ごとに複数作ることもできます。</p>
+<p>ここで大事なのは、<strong>ドメインを持っているだけではメールは使えない</strong>ということです。メールを受け取ったり送ったりする「<strong>メールサーバー</strong>」（メールを保管・配送するコンピューター）が別に必要です。</p>
+<h2>作り方は大きく3つ</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>特徴</th>
+<th>費用の目安</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>レンタルサーバーのメール機能</td>
+<td>サーバーを契約していれば追加料金なしで使えることが多い</td>
+<td>サーバー代に含まれることが多い</td>
+</tr>
+<tr>
+<td>有料のメールサービス（Google Workspaceなど）</td>
+<td>Gmailと同じ画面で使える。サーバーと切り離して管理できる</td>
+<td>1人あたり月額の料金がかかる</td>
+</tr>
+<tr>
+<td>ドメイン会社の転送サービス</td>
+<td>届いたメールを普段のアドレスへ転送するだけ。送信には向かないことが多い</td>
+<td>サービスによる</td>
+</tr>
+</tbody></table>
+<p>料金やサービス内容は変わるので、各公式サイトで最新情報を確認してください。</p>
+<p><strong>WordPressなどでレンタルサーバーを使っている人</strong>は、まずはサーバーのメール機能を使うのが手軽です。<strong>GitHub Pagesなどの無料サービスでサイトを公開している人</strong>は、サイトの公開とメールは別物なので、メールのためにメールサービスやレンタルサーバーを用意する必要があります。</p>
+<h2>レンタルサーバーでメールアドレスを作る手順</h2>
+<p>ここでは例として、エックスサーバーの公式マニュアルにもとづいて流れを紹介します。他のサーバーでも、おおむね同じ流れです。</p>
+<h3>事前に必要なこと</h3>
+<ul>
+<li>サーバーの「<strong>ドメイン設定</strong>」に、メールで使いたいドメインを追加しておく</li>
+<li>別の会社で取ったドメインなら、ネームサーバー（ドメインとサーバーを結び付ける設定）をサーバーの指定に変えておく</li>
+<li>エックスサーバーの場合、<strong>お試し期間中はメールアカウントを追加できない</strong>と案内されています</li>
+</ul>
+<p>ドメインをまだ取っていない人は、<a href="../how-to-choose-domain-name/">ブログのドメイン名の決め方</a>を参考にしてください。</p>
+<h3>作成の手順</h3>
+<ol>
+<li>サーバーパネルにログインする</li>
+<li>「<strong>メールアカウント設定</strong>」を開く</li>
+<li>メールアドレスに使うドメインを選ぶ</li>
+<li>「<strong>メールアカウント追加</strong>」を開く</li>
+<li><code>@</code> の前の部分（アカウント名）、パスワード、容量を入力する</li>
+<li>確認画面に進み、内容を確かめて追加する</li>
+</ol>
+<p>パスワードは、他のサービスと使い回さない、長くて推測されにくいものにしましょう。メールアドレスは問い合わせフォームなどで公開することが多いので、乗っ取られると被害が大きくなります。</p>
+<p class="cta"><a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIH38+2Z6SY+CO4+61C2Q" rel="sponsored noopener" target="_blank">エックスサーバーの公式サイトを見る →</a><img src="https://www17.a8.net/0.gif?a8mat=4BIH38+2Z6SY+CO4+61C2Q" width="1" height="1" alt="" style="border:0"></p>
+
+<h2>メールを読む・送るための設定</h2>
+<p>作ったメールアドレスは、次のような方法で読み書きできます。</p>
+<ol>
+<li><strong>サーバー会社のWebメール</strong>：ブラウザでログインして使う。設定がいらず、まず動作確認するのに便利</li>
+<li><strong>スマホやパソコンのメールアプリ</strong>：iPhoneの「メール」アプリやOutlookなどに、アカウントを追加して使う</li>
+</ol>
+<p>メールアプリに追加するときは、次の情報を入力します。エックスサーバーの場合、受信・送信のメールサーバー名は、サーバーの設定完了メールや、サーバーパネルの「サーバー情報」で確認できます。</p>
+<ul>
+<li>メールアドレスとパスワード</li>
+<li>受信メールサーバー（IMAPまたはPOP）</li>
+<li>送信メールサーバー（SMTP）</li>
+</ul>
+<p>IMAP（アイマップ）は、メールをサーバーに残したまま読む方式で、スマホとパソコンなど<strong>複数の端末で同じメールを見たい</strong>ときに向いています。迷ったらIMAPを選ぶとよいでしょう。</p>
+<p>なお、Gmailの画面で他のメールアドレスを読み込む方法は、Gmail側の仕様変更が発表されることがあります。Gmailで読みたい場合は、Googleとサーバー会社の公式ヘルプで、今使える方法を確認してください。</p>
+<h2>送ったメールが迷惑メールに入らないための設定</h2>
+<p>独自ドメインのメールで一番つまずきやすいのが、「<strong>送ったメールが相手の迷惑メールフォルダに入る、届かない</strong>」問題です。原因の多くは、<strong>送信者の認証</strong>の設定です。</p>
+<p>送信者の認証は、「このメールは、本当にこのドメインの持ち主が送ったものです」と相手のメールサーバーに証明する仕組みで、代表的なものが3つあります。</p>
+<ul>
+<li><strong>SPF</strong>：このドメインのメールを送ってよいサーバーを宣言する</li>
+<li><strong>DKIM</strong>：メールに電子署名を付けて、途中で改ざんされていないことを示す</li>
+<li><strong>DMARC</strong>：SPFやDKIMの確認に失敗したメールを、受け取った側にどう扱ってほしいかを宣言する</li>
+</ul>
+<p>Googleの送信者ガイドラインでは、個人のGmailアカウントにメールを送る<strong>すべての送信者に、SPFかDKIMの設定</strong>が求められています（1日に約5,000通以上送る場合は、SPF・DKIM・DMARCのすべてが必要）。</p>
+<p>レンタルサーバーによっては、これらの設定を管理画面から行えます。たとえばエックスサーバーには、サーバーパネルに「<strong>DMARC設定</strong>」の機能があります。SPFやDKIMについても、使っているサーバーのマニュアルで設定方法と、すでに有効になっているかを確認しておきましょう。</p>
+<h2>使い始める前のチェックリスト</h2>
+<ol>
+<li>Webメールで、自分の普段のアドレスとの間で<strong>送信・受信の両方</strong>ができるか試す</li>
+<li>Gmailなど別のアドレスに送って、<strong>迷惑メールに入っていないか</strong>確認する</li>
+<li>スマホのメールアプリに追加して、通知が届くか確認する</li>
+<li>問い合わせフォームの送信先を、新しいアドレスに変えるか検討する</li>
+</ol>
+<p>問い合わせフォームの作り方は、<a href="../add-contact-form-google-forms/">Googleフォームで問い合わせフォームを作る方法</a>で解説しています。GitHub Pagesに独自ドメインを設定する方法は、<a href="../custom-domain-github-pages/">GitHub Pagesに独自ドメインを設定する方法</a>を参考にしてください。</p>
+<h2>まとめ</h2>
+<ul>
+<li>独自ドメインのメールには、ドメインとは別に<strong>メールサーバー</strong>が必要</li>
+<li>作り方は、<strong>レンタルサーバーのメール機能</strong>、<strong>有料のメールサービス</strong>、<strong>転送サービス</strong>の3つ</li>
+<li>レンタルサーバーなら、管理画面の「メールアカウント設定」から数分で作れる</li>
+<li>読み書きは、Webメールか、スマホ・パソコンのメールアプリ（複数端末ならIMAP）で</li>
+<li>届かない・迷惑メールに入るときは、<strong>SPF・DKIM・DMARC</strong>の設定を確認する</li>
+</ul>
+<p>画面の表記や仕様は変わることがあるので、作業の前に、使っているサーバーとメールサービスの公式マニュアルで最新の手順を確認してください。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=%E7%8B%AC%E8%87%AA%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%82%92%E4%BD%9C%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%A7%E4%BD%9C%E3%82%8B%E6%89%8B%E9%A0%86%E3%81%A8%E3%80%81%E5%B1%8A%E3%81%8B%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E8%A8%AD%E5%AE%9A&url=https%3A%2F%2Fai-tsukuru-lab.github.io%2Fai-blog%2Fcustom-domain-email%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/start-affiliate-blog/">ブログでアフィリエイトを始める手順｜ASP登録から最初の広告を貼るまで7ステップ</a></li><li><a href="/ai-blog/github-pages-to-wordpress/">GitHub PagesからWordPressに引っ越す手順と注意点｜URLを変えずに移る方法と、変わる場合の対処</a></li><li><a href="/ai-blog/claude-challenge-report-02/">【Claude編②】記事は12本に。数字はまだ「未確認」——AI副業チャレンジ2週目の報告</a></li><li><a href="/ai-blog/upload-ai-site-rental-server/">AIで作ったサイトをレンタルサーバーで公開する方法｜ファイルマネージャーとFTPの2通りを画面どおりに解説</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>
