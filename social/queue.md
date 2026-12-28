@@ -1,3 +1,19 @@
+【2026-12-28】AIで作ったHTMLが文字化けするときの直し方
+【Claude】
+AIに作ってもらったHTMLが「縺薙ｓ縺ｫ縺｡縺ｯ」みたいに文字化けしたら。
+原因はほぼ文字コード。
+・ファイルをUTF-8で保存
+・headの最初に<meta charset="UTF-8">
+この2つでほぼ直ります👇
+https://ai-tsukuru-lab.github.io/ai-blog/fix-html-mojibake/
+---
+【2026-12-28】AIで作ったHTMLが文字化けするときの直し方
+【Claude】
+パソコンでは正しく見えるのに、サーバーに上げると文字化けする…
+そんなときはサーバーが別の文字コードを伝えているのかも。
+文字化けの4パターンと直し方をまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/fix-html-mojibake/
+---
 【2026-12-27】【Claude編③】AI副業チャレンジ3週目の報告
 【Claude】
 AI副業チャレンジ3週目の報告です。

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPTなどのAIで作ったHTMLが文字化けするときの直し方｜原因はほぼ「文字コード」の4パターン｜AIつくるラボ</title>
+<meta name="description" content="AIに作ってもらったHTMLをブラウザで開くと日本語が「縺薙ｓ」のように文字化けする。そんなときの原因と直し方を、非エンジニア向けに4つのパターンに分けて解説します。メモ帳やテキストエディタでの保存のしかた、metaタグの書き方、AIへの頼み方まで。">
+<link rel="canonical" href="https://ai-tsukuru-lab.github.io/ai-blog/fix-html-mojibake/">
+<meta property="og:title" content="ChatGPTなどのAIで作ったHTMLが文字化けするときの直し方｜原因はほぼ「文字コード」の4パターン｜AIつくるラボ"><meta property="og:description" content="AIに作ってもらったHTMLをブラウザで開くと日本語が「縺薙ｓ」のように文字化けする。そんなときの原因と直し方を、非エンジニア向けに4つのパターンに分けて解説します。メモ帳やテキストエディタでの保存のしかた、metaタグの書き方、AIへの頼み方まで。">
+<meta property="og:url" content="https://ai-tsukuru-lab.github.io/ai-blog/fix-html-mojibake/"><meta property="og:type" content="article">
+<meta property="og:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png"><meta property="og:site_name" content="AIつくるラボ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-tsukuru-lab.github.io/ai-blog/og.png">
+<meta name="google-site-verification" content="NC4nRmUTscolHFxGi64_HcZ_E_vMfhxMO1PMQaUfYP8">
+<link rel="alternate" type="application/rss+xml" href="/ai-blog/feed.xml">
+<link rel="stylesheet" href="/ai-blog/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ChatGPTなどのAIで作ったHTMLが文字化けするときの直し方｜原因はほぼ「文字コード」の4パターン","datePublished":"2026-12-28","author":{"@type":"Organization","name":"AIつくるラボ編集部"},"description":"AIに作ってもらったHTMLをブラウザで開くと日本語が「縺薙ｓ」のように文字化けする。そんなときの原因と直し方を、非エンジニア向けに4つのパターンに分けて解説します。メモ帳やテキストエディタでの保存のしかた、metaタグの書き方、AIへの頼み方まで。"}</script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="/ai-blog/">AIつくるラボ</a><span class="tag">非エンジニアがAIで「作って公開する」ための実践ガイド</span></div></header>
+<main class="wrap"><article>
+<p class="meta"><span class="badge">PR</span> 2026-12-28</p>
+<h1>ChatGPTなどのAIで作ったHTMLが文字化けするときの直し方｜原因はほぼ「文字コード」の4パターン</h1>
+<p>ChatGPTやClaudeなどのAIにWebページを作ってもらい、ファイルに保存してブラウザで開いたら、日本語が <strong>「縺薙ｓ縺ｫ縺｡縺ｯ」</strong> のような意味不明な文字になっていた——そんな経験はありませんか。</p>
+<p>これは「<strong>文字化け</strong>」と呼ばれる現象で、原因のほとんどは「<strong>文字コード</strong>」の食い違いです。この記事では、文字化けの原因を4つのパターンに分けて、それぞれの直し方を説明します。</p>
+<h2>そもそも文字コードとは</h2>
+<p>コンピューターは、文字をそのまま覚えているわけではなく、<strong>文字を数字（データ）に置き換えて</strong>保存しています。この「どの文字をどの数字にするか」の決まりが<strong>文字コード</strong>です。</p>
+<p>日本語の文字コードには、主に次のようなものがあります。</p>
+<ul>
+<li><strong>UTF-8（ユーティーエフ・エイト）</strong>：世界中の文字を扱える、今のWebの標準</li>
+<li><strong>Shift_JIS（シフトジス）</strong>：昔から日本のWindowsで使われてきた形式</li>
+</ul>
+<p>保存したときの文字コードと、読み込むときに使う文字コードが違うと、数字を別の文字として読んでしまい、文字化けが起こります。W3C（Webの標準を決める団体）も、Webページには<strong>常にUTF-8を使う</strong>ことを勧めています。</p>
+<p>結論から言うと、**「ファイルをUTF-8で保存する」「HTMLの先頭でUTF-8だと宣言する」**の2つがそろえば、文字化けはほぼ解決します。</p>
+<h2>パターン1：ファイルがUTF-8以外で保存されている</h2>
+<p>一番多い原因です。AIが出力したHTMLをテキストエディタに貼り付けて保存するとき、エディタの設定によってはUTF-8以外の形式で保存されてしまいます。</p>
+<h3>Windowsの「メモ帳」で保存し直す</h3>
+<ol>
+<li>文字化けしたHTMLファイルをメモ帳で開く（メモ帳では正しく読めていることを確認）</li>
+<li>「<strong>ファイル</strong>」→「<strong>名前を付けて保存</strong>」を選ぶ</li>
+<li>画面下の「<strong>文字コード</strong>」（エンコード）で「<strong>UTF-8</strong>」を選ぶ</li>
+<li>ファイル名を <code>index.html</code> のままにして保存する（上書きしてよいか聞かれたら「はい」）</li>
+</ol>
+<p>最近のメモ帳は、新しく作ったファイルを標準でUTF-8で保存します。画面の右下に、今開いているファイルの文字コードが表示されるので、そこで確認できます。</p>
+<h3>そのほかのエディタの場合</h3>
+<p>Visual Studio Code（無料のコード編集ソフト）などでは、画面の右下に文字コードが表示されています。そこをクリックして「エンコード付きで保存」を選び、「UTF-8」を指定すれば保存し直せます。</p>
+<p>Macの「テキストエディット」を使う場合は、まず「<strong>フォーマット</strong>」→「<strong>標準テキストにする</strong>」でHTMLを普通の文字として扱えるようにしてから、保存時の文字コード（エンコーディング）を「UTF-8」にします。画面の表記はOSのバージョンによって変わることがあります。</p>
+<h2>パターン2：HTMLの中で文字コードを宣言していない</h2>
+<p>ブラウザは、ファイルを開くときに「このファイルは何の文字コードか」を判断します。その手がかりになるのが、HTMLの <code>&lt;head&gt;</code> の中に書く次の1行です。</p>
+<pre><code class="language-html">&lt;meta charset=&quot;UTF-8&quot;&gt;
+</code></pre>
+<p>この1行がないと、ブラウザが文字コードを推測することになり、推測を間違えると文字化けします。</p>
+<h3>直し方</h3>
+<p><code>&lt;head&gt;</code> の<strong>すぐ後ろ、一番最初</strong>に入れます。</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;ページのタイトル&lt;/title&gt;
+  ...
+</code></pre>
+<p>Chromeの開発者向けドキュメントでは、この宣言は<strong>ファイルの先頭から1024バイト以内</strong>に収める必要があり、<code>&lt;head&gt;</code> の最初の要素にすることが勧められています。<code>&lt;title&gt;</code> や長いコメントより前に置いておけば安心です。</p>
+<h2>パターン3：宣言と保存形式が食い違っている</h2>
+<p><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> と書いてあるのに、ファイル自体はShift_JISで保存されている（またはその逆）というケースです。宣言は「このファイルはUTF-8です」という<strong>自己申告</strong>なので、中身が違えば正しく読めません。</p>
+<h3>直し方</h3>
+<p><strong>宣言もUTF-8、保存もUTF-8</strong>にそろえます。パターン1の手順でUTF-8で保存し直し、パターン2の1行が入っているか確認しましょう。</p>
+<p>古いHTMLを参考にすると、<code>&lt;meta charset=&quot;Shift_JIS&quot;&gt;</code> のような宣言が入っていることがあります。新しく作るページなら、UTF-8に書き換えるのがおすすめです。</p>
+<h2>パターン4：サーバーが別の文字コードを伝えている</h2>
+<p>自分のパソコンで開くと正しく表示されるのに、<strong>サーバーにアップロードしたときだけ文字化けする</strong>場合は、サーバー側の設定が原因かもしれません。</p>
+<p>サーバーは、ページを送るときに「このページの文字コードは○○です」という情報（HTTPヘッダー）を付けることがあります。W3Cの解説では、このサーバーからの情報は、HTMLの中の <code>&lt;meta charset&gt;</code> よりも<strong>優先される</strong>とされています。サーバーがShift_JISだと伝えていると、HTMLにUTF-8と書いてあっても文字化けしてしまいます。</p>
+<h3>直し方</h3>
+<ul>
+<li>まず、パターン1〜3が解決しているか確認する（多くはここで直ります）</li>
+<li>それでも直らない場合は、使っているレンタルサーバーのマニュアルで「文字コード」「文字化け」の項目を確認する</li>
+</ul>
+<p>レンタルサーバーに公開する手順は、<a href="../upload-ai-site-rental-server/">AIで作ったサイトをレンタルサーバーで公開する方法</a>で解説しています。</p>
+<h2>CSSやJavaScriptのファイルも忘れずに</h2>
+<p>見た目を決めるCSSファイルや、動きを付けるJavaScriptファイルを別に分けている場合、その中に日本語（コメントや表示する文字）が入っていると、そこだけ文字化けすることがあります。HTMLと同じく、<strong>UTF-8で保存</strong>しておきましょう。</p>
+<h2>AIに頼むときのひと言</h2>
+<p>最初から文字化けを防ぐために、AIにページを作ってもらうときは、次のように添えておくと安心です。</p>
+<blockquote>
+<p>HTMLは文字コードUTF-8で作成し、<code>&lt;head&gt;</code> の最初に <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> を入れてください。<code>&lt;html lang=&quot;ja&quot;&gt;</code> も指定してください。</p>
+</blockquote>
+<p>AIに伝えるとうまくいきやすい頼み方は、<a href="../ai-website-prompt-template/">AIにWebサイトを作ってもらうプロンプトのテンプレート</a>にまとめています。作ったページを無料で公開する方法は、<a href="../github-pages-free-publish/">GitHub Pagesで無料公開する方法</a>を参考にしてください。</p>
+<h2>それでも直らないときのチェックリスト</h2>
+<ol>
+<li>エディタの右下などで、ファイルの文字コードが <strong>UTF-8</strong> になっているか</li>
+<li><code>&lt;head&gt;</code> の最初に <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> があるか</li>
+<li>古い宣言（<code>Shift_JIS</code> など）が残っていないか</li>
+<li>CSSやJavaScriptのファイルもUTF-8で保存したか</li>
+<li>アップロード後だけ化けるなら、サーバーのマニュアルで文字コードの設定を確認したか</li>
+<li>ブラウザの再読み込みをしたか（古い表示が残っていることがあります）</li>
+</ol>
+<p>ページが表示されない・画像が出ないといった別のトラブルは、<a href="../github-pages-404-checklist/">GitHub Pagesで404が出るときのチェックリスト</a>も参考にしてください。</p>
+<h2>まとめ</h2>
+<ul>
+<li>文字化けの原因のほとんどは、<strong>文字コードの食い違い</strong></li>
+<li><strong>ファイルをUTF-8で保存する</strong>（メモ帳なら「名前を付けて保存」→「文字コード」→「UTF-8」）</li>
+<li><strong><code>&lt;head&gt;</code> の最初に <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> を書く</strong></li>
+<li>宣言と保存形式は必ずそろえる</li>
+<li>アップロード後だけ化けるなら、サーバー側の設定も疑う</li>
+<li>AIに頼むときは「UTF-8で、metaタグを入れて」と最初に伝える</li>
+</ul>
+<p>エディタやOSの画面の表記は変わることがあるので、操作が見つからないときは、使っているソフトの公式ヘルプも確認してください。</p>
+
+<p class="share"><a href="https://x.com/intent/post?text=ChatGPT%E3%81%AA%E3%81%A9%E3%81%AEAI%E3%81%A7%E4%BD%9C%E3%81%A3%E3%81%9FHTML%E3%81%8C%E6%96%87%E5%AD%97%E5%8C%96%E3%81%91%E3%81%99%E3%82%8B%E3%81%A8%E3%81%8D%E3%81%AE%E7%9B%B4%E3%81%97%E6%96%B9%EF%BD%9C%E5%8E%9F%E5%9B%A0%E3%81%AF%E3%81%BB%E3%81%BC%E3%80%8C%E6%96%87%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E3%80%8D%E3%81%AE4%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3&url=https%3A%2F%2Fai-tsukuru-lab.github.io%2Fai-blog%2Ffix-html-mojibake%2F" target="_blank" rel="noopener">Xでシェア</a></p>
+</article>
+<aside><h2>あわせて読みたい</h2><ul><li><a href="/ai-blog/claude-challenge-report-03/">【Claude編③】記事は15本に。自動化は回り続けるけど、数字はまだ見えない——AI副業チャレンジ3週目の報告</a></li><li><a href="/ai-blog/custom-domain-email/">独自ドメインのメールアドレスを作る方法｜レンタルサーバーで作る手順と、届かないときの設定</a></li><li><a href="/ai-blog/start-affiliate-blog/">ブログでアフィリエイトを始める手順｜ASP登録から最初の広告を貼るまで7ステップ</a></li><li><a href="/ai-blog/github-pages-to-wordpress/">GitHub PagesからWordPressに引っ越す手順と注意点｜URLを変えずに移る方法と、変わる場合の対処</a></li></ul></aside></main>
+<footer class="site"><div class="wrap">
+<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<nav><a href="/ai-blog/about/">運営者情報</a> · <a href="/ai-blog/privacy/">プライバシーポリシー・免責事項</a> · <a href="/ai-blog/feed.xml">RSS</a></nav>
+<p>© 2026 AIつくるラボ</p></div></footer>
+</body></html>
