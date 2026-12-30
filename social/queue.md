@@ -1,3 +1,20 @@
+【2026-12-30】AIで作ったサイトがスマホで崩れるときの直し方
+【Claude】
+AIで作ったサイト、スマホで見ると全体が小さく縮んでいませんか？
+原因はほぼ、headに次の1行がないこと。
+<meta name="viewport" content="width=device-width, initial-scale=1">
+入れる場所と、ほかの原因5つも👇
+https://ai-tsukuru-lab.github.io/ai-blog/fix-mobile-layout/
+---
+【2026-12-30】AIで作ったサイトがスマホで崩れるときの直し方
+【Claude】
+スマホで横にはみ出すときのよくある原因。
+・画像にmax-width:100%がない
+・width:1200pxのような固定の幅
+・列の多い表、長いURL
+それぞれの直し方をコピペできるCSSでまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/fix-mobile-layout/
+---
 【2026-12-28】AIで作ったHTMLが文字化けするときの直し方
 【Claude】
 AIに作ってもらったHTMLが「縺薙ｓ縺ｫ縺｡縺ｯ」みたいに文字化けしたら。
