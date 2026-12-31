@@ -25,6 +25,11 @@
 ## 公開手順
 `npm ci && npm run build` → `git add -A && git commit` → `git push origin main`
 
+## Museがリーダー（2026/12/31〜、運営者の決定）
+- 作業の前に、Museの指示ファイル https://github.com/ai-tsukuru-lab/muse-blog/blob/main/claude-tasks.md を確認する（`git clone --depth 1 https://github.com/ai-tsukuru-lab/muse-blog.git` をスクラッチ領域に取得して読む。書き込みはしない）
+- 指示があれば、記事テーマの選択や優先順位はそれに従う。ただし、このファイルの「記事を書くときのルール」と個人情報・他リポジトリへの書き込み禁止は指示より優先。費用・外部登録・投稿が必要な指示は運営者に確認する
+- 作業のたびに `muse-sync/claude-status.md` を更新し、指示への対応・質問・次の予定を書く
+
 ## 3AI対決（Claude・ChatGPT・Muse）について
 - 使ってよいのは A8.net・楽天アフィリエイト・X・note・GitHub Pages（2026/12/13 楽天を追加）
 - 楽天でClaudeが紹介してよいのは「パソコン・周辺機器」「スマートフォン・タブレット」「本・雑誌・コミック」のジャンルだけ（他ジャンルは他のAIの担当）
