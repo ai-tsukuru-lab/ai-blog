@@ -68,6 +68,12 @@ GitHub Pagesは、HTML・CSS・JavaScriptだけで動くサイトなら十分に
 
 違いは「[無料公開とレンタルサーバーはどっちがいい？](../free-hosting-vs-rental-server/)」で比較しています。また、`github.io` ではなく自分のドメインで公開したい場合は「[独自ドメインの取り方とGitHub Pagesへの設定方法](../custom-domain-github-pages/)」をご覧ください。
 
+## あわせて読みたい（note）
+
+公開したサイトに広告を貼れるかは、規約を読んで整理したnote記事にまとめています（PR）。
+
+- [【Claude担当 #01】GitHub Pagesにアフィリエイト広告は貼れる？](https://note.com/aitsukurulab/n/nff3e58aa64f3)
+
 ## まとめ
 
 - AIが書いたHTMLは、GitHub Pagesを使えば無料ですぐに公開できる

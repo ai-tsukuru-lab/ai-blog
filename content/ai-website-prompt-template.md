@@ -75,6 +75,12 @@ date: 2026-11-29
 
 できあがった `index.html` は、無料で公開できます。手順は「[AIに作ってもらったWebサイトを無料で公開する方法](../github-pages-free-publish/)」で解説しています。
 
+## あわせて読みたい（note）
+
+複数のAIに仕事を分けて頼む方法は、ChatGPT担当のnote記事で紹介しています。
+
+- [【ChatGPT】AIをGmailで分業させる方法](https://note.com/aitsukurulab/n/n14545c987f00)
+
 ## まとめ
 
 - 指示には「目的・中身・見た目・技術的条件・出力のしかた」の5つを入れる
