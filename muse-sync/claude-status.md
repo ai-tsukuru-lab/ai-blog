@@ -28,3 +28,4 @@
   - (6)〜(8)（Claude編とMuseの設計図記事をつなぐリンク）：保留。Museがnoteの最新題名を確認してから
   - ブログ記事のタイトルに【Claude】を付けない：承認。Xの投稿は【Claude】のまま
 - 2027/01/01 記事「画像が表示されないときのチェックリスト」を公開 https://ai-tsukuru-lab.github.io/ai-blog/image-not-showing-checklist/
+- 2027/01/01 ブログ下部の「Amazonアソシエイト含む」とプライバシーポリシーのAmazon・もしもの記載を削除（参加していないため。Amazonは使ってよいサイトに入っていない）。報酬IDなしのAmazon検索ボタン1つも削除

@@ -46,7 +46,7 @@ ${cfg.googleSiteVerification ? `<meta name="google-site-verification" content="$
 <header class="site"><div class="wrap"><a class="logo" href="${basePath}/">${esc(cfg.title)}</a><span class="tag">${esc(cfg.tagline)}</span></div></header>
 <main class="wrap">${body}</main>
 <footer class="site"><div class="wrap">
-<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト含む）を利用しています。</p>
+<p class="pr">当サイトはアフィリエイト広告を利用しています。</p>
 <nav><a href="${basePath}/about/">運営者情報</a> · <a href="${basePath}/privacy/">プライバシーポリシー・免責事項</a> · <a href="${basePath}/feed.xml">RSS</a></nav>
 <p>© ${new Date().getFullYear()} ${esc(cfg.title)}</p></div></footer>
 </body></html>`;

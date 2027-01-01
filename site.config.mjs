@@ -14,7 +14,6 @@ export default {
     xdomain:   { name: "Xserverドメイン",    url: "", fallback: "https://www.xdomain.ne.jp/" },
     onamae:    { name: "お名前.com",         url: "", fallback: "https://www.onamae.com/" },
     techacademy: { name: "テックアカデミー", url: "", fallback: "https://techacademy.jp/" },
-    amazon_books: { name: "Amazonで関連書籍を見る", url: "", fallback: "https://www.amazon.co.jp/s?k=%E7%94%9F%E6%88%90AI+%E5%85%A5%E9%96%80" },
   },
   // ★ Google Search Console の確認コード（任意）
   googleSiteVerification: "NC4nRmUTscolHFxGi64_HcZ_E_vMfhxMO1PMQaUfYP8",
