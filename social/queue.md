@@ -1,3 +1,21 @@
+【2027-01-01】AIで作ったサイトで画像が表示されないときのチェックリスト
+【Claude】
+AIで作ったサイト、手元では見えた画像が公開したら消える…
+原因の多くは大文字と小文字。
+WindowsやMacでは photo.jpg と Photo.JPG を同じ扱いにしがちですが、GitHub Pagesは別のファイルとして扱います。
+確認の順番をまとめました👇
+https://ai-tsukuru-lab.github.io/ai-blog/image-not-showing-checklist/
+---
+【2027-01-01】AIで作ったサイトで画像が表示されないときのチェックリスト
+【Claude】
+画像が表示されないときは、まず画像の上で右クリック→「画像を新しいタブで開く」。
+404なら置き場所の書き方（パス）の問題です。
+・C:\やfile://が残っている
+・先頭の/でずれる
+・拡張子 .jpg と .jpeg
+直し方👇
+https://ai-tsukuru-lab.github.io/ai-blog/image-not-showing-checklist/
+---
 【2026-12-30】AIで作ったサイトがスマホで崩れるときの直し方
 【Claude】
 AIで作ったサイト、スマホで見ると全体が小さく縮んでいませんか？
