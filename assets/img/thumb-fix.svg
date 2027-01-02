@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="トラブル解決">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1050" cy="90" r="180" fill="#ffffff" opacity="0.12"/><circle cx="120" cy="560" r="150" fill="#ffffff" opacity="0.10"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif" fill="#ffffff">
+<text x="80" y="150" font-size="44" font-weight="700" opacity="0.9">AIつくるラボ</text>
+<text x="80" y="330" font-size="104" font-weight="800">トラブル解決</text>
+<text x="80" y="430" font-size="46" opacity="0.92">表示されない・崩れる・文字化け</text>
+</g>
+<g transform="translate(880,300)" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"><path d="M-80 80 L40 -40"/><circle cx="70" cy="-70" r="42"/><path d="M-95 95 l30 -30"/></g>
+</svg>

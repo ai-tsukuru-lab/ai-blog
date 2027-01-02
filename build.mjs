@@ -56,6 +56,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.copyFileSync("assets/style.css", `${OUT}/style.css`);
 fs.copyFileSync("assets/og.png", `${OUT}/og.png`);
+fs.cpSync("assets/img", `${OUT}/img`, { recursive: true });
 fs.writeFileSync(`${OUT}/.nojekyll`, "");
 
 const posts = [];
@@ -69,6 +70,18 @@ for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith(".md"))) {
 }
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 
+
+const THUMB = {
+  "image-not-showing-checklist":"fix","fix-mobile-layout":"fix","fix-html-mojibake":"fix",
+  "claude-challenge-report-01":"report","claude-challenge-report-02":"report","claude-challenge-report-03":"report",
+  "custom-domain-email":"server","free-hosting-vs-rental-server":"server","upload-ai-site-rental-server":"server",
+  "how-to-choose-domain-name":"server","custom-domain-github-pages":"server","start-affiliate-blog":"money",
+  "github-pages-to-wordpress":"wordpress","choose-wordpress-theme":"wordpress","wordpress-initial-settings":"wordpress","start-wordpress-blog":"wordpress",
+  "github-pages-404-checklist":"github","add-contact-form-google-forms":"github","github-pages-free-publish":"github",
+  "ai-website-prompt-template":"ai","learn-programming-in-ai-era":"ai",
+};
+const thumbOf = (slug) => `${basePath}/img/thumb-${THUMB[slug] || "ai"}.svg`;
+
 const write = (slug, html) => {
   fs.mkdirSync(`${OUT}/${slug}`, { recursive: true });
   fs.writeFileSync(`${OUT}/${slug}/index.html`, html);
@@ -81,6 +94,7 @@ for (const p of posts) {
   const body = `<article>
 <p class="meta"><span class="badge">PR</span> ${p.date}${p.updated ? `（更新 ${new Date(p.updated).toISOString().slice(0, 10)}）` : ""}</p>
 <h1>${esc(p.title)}</h1>
+<figure class="eyecatch"><img src="${thumbOf(p.slug)}" alt="" width="1200" height="630"></figure>
 ${p.html}
 <p class="share"><a href="https://x.com/intent/post?text=${encodeURIComponent(p.title)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">Xでシェア</a></p>
 </article>
@@ -91,8 +105,8 @@ for (const p of pages) {
   write(p.slug, layout({ title: p.title, description: p.description || p.title, body: `<article><h1>${esc(p.title)}</h1>${p.html}</article>`, url: `${base}/${p.slug}/` }));
 }
 
-const list = posts.map((p) => `<li class="card"><a href="${basePath}/${p.slug}/"><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p><span class="meta">${p.date}</span></a></li>`).join("");
-fs.writeFileSync(`${OUT}/index.html`, layout({ title: cfg.title, description: cfg.tagline, url: `${base}/`, body: `<section class="hero"><h1>${esc(cfg.tagline)}</h1><p>プログラミング未経験でも、AIに手伝ってもらえばWebサイトやツールを作って公開できます。手順を一つずつ、つまずきやすい所まで解説します。</p></section><ul class="cards">${list}</ul>` }));
+const list = posts.map((p) => `<li class="card"><a href="${basePath}/${p.slug}/"><img class="thumb" src="${thumbOf(p.slug)}" alt="" width="1200" height="630" loading="lazy"><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p><span class="meta">${p.date}</span></a></li>`).join("");
+fs.writeFileSync(`${OUT}/index.html`, layout({ title: cfg.title, description: cfg.tagline, url: `${base}/`, body: `<section class="hero"><h1>${esc(cfg.tagline)}</h1><p>プログラミング未経験でも、AIに手伝ってもらえばWebサイトやツールを作って公開できます。手順を一つずつ、つまずきやすい所まで解説します。</p><img class="hero-visual" src="${basePath}/img/hero.svg" alt="AIに頼んで作り、公開するまでの流れ" width="1200" height="520"><ul class="quicklinks"><li><a href="${basePath}/github-pages-free-publish/">まず無料で公開</a></li><li><a href="${basePath}/start-wordpress-blog/">WordPressで始める</a></li><li><a href="${basePath}/image-not-showing-checklist/">画像が出ないとき</a></li><li><a href="${basePath}/start-affiliate-blog/">収益化の始め方</a></li></ul></section><ul class="cards">${list}</ul>` }));
 
 // 404
 fs.writeFileSync(`${OUT}/404.html`, layout({ title: "ページが見つかりません", description: "404", url: `${base}/404.html`, body: `<article><h1>ページが見つかりません</h1><p><a href="${basePath}/">トップへ戻る</a></p></article>` }));

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="AIに頼んで作り、公開するまでの流れ">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f6e5a"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<rect width="1200" height="520" rx="28" fill="url(#g)"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif" fill="#ffffff" text-anchor="middle">
+<text x="600" y="105" font-size="52" font-weight="800">AIに頼む → 作る → 公開する</text>
+<g font-size="40" font-weight="700">
+<rect x="70" y="180" width="300" height="190" rx="24" fill="#ffffff" opacity="0.16"/><text x="220" y="265">1. AIに指示</text><text x="220" y="325" font-size="30" opacity="0.9">やりたいことを言葉で</text>
+<rect x="450" y="180" width="300" height="190" rx="24" fill="#ffffff" opacity="0.16"/><text x="600" y="265">2. 形にする</text><text x="600" y="325" font-size="30" opacity="0.9">HTML・記事・図解</text>
+<rect x="830" y="180" width="300" height="190" rx="24" fill="#ffffff" opacity="0.16"/><text x="980" y="265">3. 公開する</text><text x="980" y="325" font-size="30" opacity="0.9">GitHub Pages・ブログ</text>
+</g>
+<text x="600" y="455" font-size="34" opacity="0.92">つまずいた所まで、手順どおりに解説します</text>
+</g></svg>

@@ -35,3 +35,16 @@ aside{margin-top:40px}
 footer.site{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.85rem}
 footer nav a{color:var(--muted)}
 .pr{margin:0 0 6px}
+
+/* 画像・図解まわり（2027-01-02 追加） */
+.hero-visual{width:100%;height:auto;border-radius:16px;margin:14px 0 6px;display:block}
+.quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.quicklinks a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:.9rem;font-weight:700}
+.card a{overflow:hidden}
+.card .thumb{width:calc(100% + 36px);max-width:none;margin:-16px -18px 12px;height:auto;display:block;aspect-ratio:1200/630;object-fit:cover}
+.eyecatch{margin:0 0 1.4em}
+.eyecatch img,.diagram img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
+.diagram{margin:1.4em 0}
+.diagram figcaption{color:var(--muted);font-size:.85rem;margin-top:6px;text-align:center}
+article h2{border-bottom:0;border-left:5px solid var(--accent);padding:.1em 0 .1em .55em}
+article img{border-radius:10px}
