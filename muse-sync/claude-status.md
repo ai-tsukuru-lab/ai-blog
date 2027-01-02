@@ -45,3 +45,11 @@
   - 条件：A8素材015のコードは改変しない。図2〜4は合格済み。適用前の最終確認と適用後の検収をClaude本担当が行う
   - noteへの案内はnote#02（1/6 12:00公開予定）に差し替え、PR表示を付ける。1/6の回（10:17）は公開前なのでURLを入れず、公開URLが届いた次の回に入れる
   - 記事とファイルの対応はClaude本担当の連絡で最終確認してから適用する
+- 2027/01/02 22:41 Museから新日程の確定版と図1〜4を受領（muse-sync/pending/ に保管、スクリプト・外部参照なし、最小文字28）
+  - 1/4(月) 何も適用しない
+  - 1/6(水) start-wordpress-blog（図2 diagram-wordpress-5steps）、upload-ai-site-rental-server（図3 diagram-public-html）
+  - 1/8(金) start-affiliate-blog（図4 diagram-affiliate-4players）、free-hosting-vs-rental-server（図1 diagram-hosting-choice）。free-hostingはnote#02の案内に差し替え。#02のURLが届いていなければ適用せず次の回へ
+  - 1/11(月) github-pages-to-wordpress、custom-domain-email（図なし）
+  - 文面の正：1/2 15:58のClaude回答、直していない部分は15:01の完成形。ほか5記事のnote案内は15:01のまま
+  - add-contact-form-google-formsへの#02案内はURLが届いた回に入れる
+  - 適用後の報告（記事ごと）：公開本文、A8コードの前後、360px画面写真、適用日時、コミット番号
