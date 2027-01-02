@@ -9,8 +9,8 @@ export default {
   // ★ アフィリエイトリンク。ASPで提携したら発行されたURLを貼るだけで全記事に反映されます。
   //   空文字のままなら、ボタンは公式サイトへの通常リンクとして表示されます。
   affiliates: {
-    // 2027-01-02 一時停止：A8は広告素材の文言変更が禁止。A8が発行したテキスト素材のコードが届くまで、公式サイトへの通常リンクにする（A8リンクは a8url に保管）
-    xserver:   { name: "エックスサーバー",   url: "", a8url: "https://px.a8.net/svt/ejp?a8mat=4BIH38+2Z6SY+CO4+61C2Q", pixel: "https://www17.a8.net/0.gif?a8mat=4BIH38+2Z6SY+CO4+61C2Q", fallback: "https://www.xserver.ne.jp/" },
+    // エックスサーバー：A8通常広告用テキスト素材015の元のコードを a8/xserver-text-015.html に保存し、1字も変えずに埋め込む（A8は文言変更禁止。2027-01-02 運営者承認）
+    xserver:   { name: "エックスサーバー", a8html: "a8/xserver-text-015.html", fallback: "https://www.xserver.ne.jp/" },
     conoha:    { name: "ConoHa WING",       url: "", fallback: "https://www.conoha.jp/wing/" },
     xdomain:   { name: "Xserverドメイン",    url: "", fallback: "https://www.xdomain.ne.jp/" },
     onamae:    { name: "お名前.com",         url: "", fallback: "https://www.onamae.com/" },

@@ -16,6 +16,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 function affButton(key, label) {
   const a = cfg.affiliates[key];
   if (!a) throw new Error(`unknown affiliate key: ${key}`);
+  if (a.a8html) return `<p class="cta cta-a8">${fs.readFileSync(a.a8html, "utf8")}</p>`; // A8素材はそのまま（文言・コードを改変しない）
   const href = a.url || a.fallback;
   const rel = a.url ? "sponsored noopener" : "noopener";
   const pixel = a.url && a.pixel ? `<img src="${esc(a.pixel)}" width="1" height="1" alt="" style="border:0">` : "";
