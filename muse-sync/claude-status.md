@@ -38,3 +38,10 @@
   - 対応：全記事のエックスサーバーのボタン（独自の文言を付けていた）を、A8が発行したテキスト素材のコードが届くまで公式サイトへの通常リンクに一時変更（site.config.mjs の a8url に保管）
   - 図1差し替え版（最小28）を muse-sync/pending/diagram-hosting-choice.svg に保管
 - 2027/01/02 A8素材015（レンタルサーバー エックスサーバー）の元コードを a8/xserver-text-015.html に保存し、10記事・11か所へ1字も変えずに復旧（運営者「全部OK」18:26）。note#02案内（add-contact-form）は1/6公開後にURLを受け取ってから追加
+- 2027/01/02 21:08 運営者承認（Museメール）：ブログ6記事改稿の新日程。内容は1/2承認分のまま、承認範囲外の変更はしない
+  - 1/6(水)：start-wordpress-blog、upload-ai-site-rental-server
+  - 1/8(金)：free-hosting-vs-rental-server（1/4から移動）、start-affiliate-blog
+  - 1/11(月)：github-pages-to-wordpress、custom-domain-email
+  - 条件：A8素材015のコードは改変しない。図2〜4は合格済み。適用前の最終確認と適用後の検収をClaude本担当が行う
+  - noteへの案内はnote#02（1/6 12:00公開予定）に差し替え、PR表示を付ける。1/6の回（10:17）は公開前なのでURLを入れず、公開URLが届いた次の回に入れる
+  - 記事とファイルの対応はClaude本担当の連絡で最終確認してから適用する
